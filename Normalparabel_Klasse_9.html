@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Normalparabel | Mathematik Klasse 9</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #17243b;
+    --muted: #46566b;
+    --paper: #f3f5f8;
+    --line: #cdd7e3;
+    --navy: #18365a;
+    --blue: #204e86;
+    --green: #165c47;
+    --mint: #e7f2eb;
+    --warm: #fbf3e5;
+    --error: #8b3020;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.55 system-ui, sans-serif; }
+  header { background: var(--navy); color: white; }
+  .wrap { width: min(940px, 100% - 2rem); margin-inline: auto; }
+  header .wrap { padding-block: 2rem 1.8rem; }
+  .subject { color: #d3e2f5; font-size: .9rem; font-weight: 650; margin: 0; }
+  h1, h2, h3 { line-height: 1.22; text-wrap: balance; }
+  h1 { font-size: clamp(2.15rem, 6vw, 3.25rem); margin: .25rem 0 .45rem; letter-spacing: -.035em; }
+  h2 { font-size: clamp(1.35rem, 3.5vw, 1.75rem); margin: 0 0 .6rem; letter-spacing: -.02em; }
+  h3 { font-size: 1.05rem; }
+  p { margin: .5rem 0 .85rem; }
+  header p:last-child { margin-bottom: 0; color: #e8eff9; }
+  nav { border-bottom: 1px solid var(--line); background: white; }
+  nav .wrap { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; padding-block: .65rem; }
+  nav a { color: var(--blue); font-size: .94rem; font-weight: 650; text-underline-offset: .18em; }
+  main { padding-block: .9rem 2rem; }
+  section { background: white; border: 1px solid var(--line); border-radius: 14px; padding: clamp(1rem, 3.2vw, 1.75rem); margin-block: 1rem; }
+  section[id] { scroll-margin-top: 1rem; }
+  .formula { font-family: Georgia, serif; font-size: 1.12em; white-space: nowrap; }
+  .intro-note { background: #edf3fa; border-left: 3px solid #5379a9; border-radius: 3px 8px 8px 3px; padding: .65rem .85rem; }
+  .table-scroll { overflow-x: auto; margin-block: 1rem; }
+  table { width: 100%; max-width: 650px; min-width: 420px; border-collapse: collapse; table-layout: fixed; }
+  th, td { padding: .5rem .16rem; border: 1px solid var(--line); text-align: center; }
+  th { background: #edf3fa; font-weight: 650; }
+  th[scope="row"] { width: 4.3rem; }
+  input[type="text"], input[type="number"] { color: var(--ink); background: white; border: 1px solid #8495ae; border-radius: 6px; min-width: 0; min-height: 2.45rem; font: inherit; }
+  td input { text-align: center; width: min(92%, 3.6rem); padding: 0; }
+  input.good { border: 2px solid var(--green); background: var(--mint); }
+  input.bad { border: 2px solid var(--error); background: #fff0eb; }
+  button { border: 1px solid var(--blue); border-radius: 7px; background: var(--blue); color: white; padding: .58rem .85rem; min-height: 2.65rem; cursor: pointer; font: inherit; font-weight: 650; line-height: 1.25; }
+  button.secondary { background: white; color: var(--blue); }
+  button:hover { filter: brightness(.92); }
+  :focus-visible { outline: 3px solid #b66b09; outline-offset: 3px; }
+  .feedback { margin: .5rem 0; }
+  .feedback:empty { margin: 0; }
+  .feedback[data-tone="good"] { color: var(--green); font-weight: 650; }
+  .feedback[data-tone="bad"] { color: var(--error); font-weight: 650; }
+  .graph-layout { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(1rem, 4vw, 2.1rem); align-items: start; margin-top: 1rem; }
+  canvas { width: 100%; height: auto; display: block; background: white; border: 1px solid var(--line); border-radius: 9px; cursor: crosshair; touch-action: manipulation; }
+  .coords { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; margin-block: .65rem; }
+  .coords label { display: grid; font-weight: 650; width: 4.1rem; }
+  .coords input { width: 100%; padding-inline: .35rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: .65rem; }
+  .point-list { overflow-wrap: anywhere; min-height: 2.6rem; margin-block: .7rem; }
+  .small { color: var(--muted); font-size: .93rem; }
+  fieldset { border: 1px solid var(--line); border-radius: 9px; padding: .6rem .8rem .75rem; min-inline-size: 0; margin: 1rem 0; }
+  legend { padding-inline: .3rem; max-width: 100%; font-weight: 700; }
+  .choice { display: flex; align-items: start; gap: .55rem; padding: .28rem .3rem; border-radius: 5px; cursor: pointer; }
+  .choice:hover, .choice:focus-within { background: #edf3fa; }
+  .choice input { accent-color: var(--blue); flex: 0 0 auto; margin: .33rem 0 0; width: 1.12rem; height: 1.12rem; }
+  fieldset button { margin-top: .5rem; }
+  #vertiefung { background: var(--warm); border-color: #e1d3bd; }
+  #vertiefung fieldset { background: white; }
+  #merkheft { background: var(--mint); border-color: #bed6ca; }
+  .model { background: white; border-radius: 8px; padding: .7rem .95rem; margin-top: .65rem; }
+  .model p:last-child { margin-bottom: 0; }
+  .model h3 { margin: .45rem 0 .65rem; }
+  .reference-layout { display: grid; grid-template-columns: minmax(0, 285px) minmax(0, 1fr); gap: 1.15rem; align-items: start; margin-top: 1rem; }
+  .reference-layout canvas { max-width: 285px; cursor: default; }
+  .model table { min-width: 0; }
+  .model .table-scroll { margin-top: 0; }
+  @media (max-width: 620px) {
+    .graph-layout, .reference-layout { grid-template-columns: minmax(0, 1fr); }
+    canvas { max-width: 340px; margin-inline: auto; }
+    table { min-width: 0; }
+    th[scope="row"] { width: 2.5rem; }
+    th, td { padding-inline: .06rem; }
+    td input { width: 96%; }
+  }
+  @media print {
+    body, header, section { color: black; background: white; }
+    header .subject, header p:last-child { color: black; }
+    nav, button { display: none; }
+    section, fieldset { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="subject">Mathematik · Klasse 9</p>
+    <h1>Die Normalparabel</h1>
+    <p>Zeichne den Graphen von <span class="formula"><i>f</i>(<i>x</i>) = <i>x</i>²</span> und untersuche seinen Verlauf.</p>
+  </div>
+</header>
+<nav aria-label="Abschnitte">
+  <div class="wrap">
+    <a href="#wertetabelle">Wertetabelle</a>
+    <a href="#zeichnen">Zeichnen</a>
+    <a href="#fragen">Eigenschaften</a>
+    <a href="#vertiefung">Vertiefung</a>
+    <a href="#merkheft">Merkheft</a>
+    <a href="#abschluss">Abschlussfrage</a>
+  </div>
+</nav>
+<main class="wrap">
+  <noscript><p class="intro-note">Aktiviere JavaScript in deinem Browser, um die Eingaben und Antworten zu prüfen.</p></noscript>
+  <section id="wertetabelle">
+    <h2>1. Wertetabelle ausfüllen</h2>
+    <p>Setze jeden <i>x</i>-Wert in <span class="formula"><i>f</i>(<i>x</i>) = <i>x</i>²</span> ein. Setze negative Zahlen beim Einsetzen in Klammern.</p>
+    <form id="table-form">
+      <div class="table-scroll">
+        <table aria-label="Wertetabelle zur Normalparabel">
+          <thead><tr><th scope="row"><i>x</i></th><th scope="col">−3</th><th scope="col">−2</th><th scope="col">−1</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
+          <tbody><tr><th scope="row"><i>f</i>(<i>x</i>)</th>
+            <td><input type="text" inputmode="numeric" data-x="-3" aria-label="f von minus drei" autocomplete="off"></td>
+            <td><input type="text" inputmode="numeric" data-x="-2" aria-label="f von minus zwei" autocomplete="off"></td>
+            <td><input type="text" inputmode="numeric" data-x="-1" aria-label="f von minus eins" autocomplete="off"></td>
+            <td><input type="text" inputmode="numeric" data-x="0" aria-label="f von null" autocomplete="off"></td>
+            <td><input type="text" inputmode="numeric" data-x="1" aria-label="f von eins" autocomplete="off"></td>
+            <td><input type="text" inputmode="numeric" data-x="2" aria-label="f von zwei" autocomplete="off"></td>
+            <td><input type="text" inputmode="numeric" data-x="3" aria-label="f von drei" autocomplete="off"></td>
+          </tr></tbody>
+        </table>
+      </div>
+      <button type="submit">Wertetabelle prüfen</button>
+      <p class="feedback" id="table-feedback" role="status"></p>
+    </form>
+  </section>
+  <section id="zeichnen">
+    <h2>2. Normalparabel zeichnen</h2>
+    <p>Übertrage die sieben Punkte aus deiner Wertetabelle ins Koordinatensystem. Tippe auf die Gitterpunkte oder gib ihre Koordinaten ein.</p>
+    <div class="graph-layout">
+      <canvas id="graph" width="664" height="800" aria-label="Koordinatensystem. Du kannst dieselben Punkte auch über die Koordinatenfelder setzen.">
+        Verwende die Koordinatenfelder und die Liste der gesetzten Punkte.
+      </canvas>
+      <div>
+        <form id="point-form">
+          <div class="coords">
+            <label for="point-x"><i>x</i><input id="point-x" type="number" step="1" min="-4" max="4" required></label>
+            <label for="point-y"><i>y</i><input id="point-y" type="number" step="1" min="-1" max="10" required></label>
+            <button type="submit" class="secondary">Punkt setzen</button>
+          </div>
+        </form>
+        <p class="small">Zum Entfernen kannst du einen Punkt erneut antippen oder seine Koordinaten erneut eingeben.</p>
+        <p id="points" class="point-list small" aria-live="polite">Noch keine Punkte gesetzt.</p>
+        <div class="actions">
+          <button type="button" id="check-points">Punkte prüfen</button>
+          <button type="button" id="clear-points" class="secondary">Punkte löschen</button>
+        </div>
+        <p id="graph-feedback" class="feedback" role="status"></p>
+        <p class="intro-note"><strong>Zeichne auch ins Heft.</strong> Beschrifte beide Achsen, wähle eine gleichmäßige Einteilung und zeichne die Parabel als glatte Kurve durch die sieben Punkte.</p>
+      </div>
+    </div>
+  </section>
+  <section id="fragen">
+    <h2>3. Eigenschaften der Normalparabel</h2>
+    <p class="intro-note">Der <strong>Scheitelpunkt</strong> ist der tiefste Punkt einer nach oben geöffneten Parabel oder der höchste Punkt einer nach unten geöffneten Parabel. Er liegt auf der Symmetrieachse.</p>
+    <p>Wähle bei jeder Frage genau eine Antwort. Nutze deine Zeichnung.</p>
+    <div id="core-questions"></div>
+  </section>
+  <section id="vertiefung">
+    <h2>Vertiefung</h2>
+    <p>Untersuche Punkte, die in deiner Wertetabelle fehlen. Begründe dabei deine Wahl zuerst für dich.</p>
+    <div id="advanced-questions"></div>
+  </section>
+  <section id="merkheft">
+    <h2>4. Ins Merkheft</h2>
+    <p>Übernimm die Überschrift und den Text genau so in dein Merkheft. Schreibe die kleine Wertetabelle ab und zeichne die Normalparabel mit beschrifteten Achsen. Markiere den Scheitelpunkt <i>S</i>(0 | 0).</p>
+    <div class="model">
+      <h3>Die Normalparabel</h3>
+      <p>Der Graph von <span class="formula"><i>f</i>(<i>x</i>) = <i>x</i>²</span> heißt <strong>Normalparabel</strong>. Zum Zeichnen berechnet man Wertepaare, trägt die Punkte in ein Koordinatensystem ein und zeichnet eine glatte Kurve durch sie.</p>
+      <p>Der <strong>Scheitelpunkt</strong> ist der tiefste Punkt einer nach oben geöffneten Parabel oder der höchste Punkt einer nach unten geöffneten Parabel. Er liegt auf der Symmetrieachse.</p>
+      <p>Die Normalparabel ist nach oben geöffnet. Ihr Scheitelpunkt ist <strong><i>S</i>(0 | 0)</strong>. Sie fällt bis zum Scheitelpunkt und steigt danach. Die <strong><i>y</i>-Achse</strong> ist ihre Symmetrieachse, denn entgegengesetzte <i>x</i>-Werte haben denselben Funktionswert.</p>
+      <div class="reference-layout">
+        <div class="table-scroll">
+          <table aria-label="Wertetabelle zum Abschreiben">
+            <thead><tr><th scope="row"><i>x</i></th><th scope="col">−2</th><th scope="col">−1</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th></tr></thead>
+            <tbody><tr><th scope="row"><i>f</i>(<i>x</i>)</th><td>4</td><td>1</td><td>0</td><td>1</td><td>4</td></tr></tbody>
+          </table>
+        </div>
+        <canvas id="model-graph" width="664" height="800" role="img" aria-label="Normalparabel mit den fünf Punkten aus der Wertetabelle. Der Scheitelpunkt liegt im Ursprung.">
+          Nutze die fünf Punkte aus der Wertetabelle für deine Zeichnung.
+        </canvas>
+      </div>
+    </div>
+  </section>
+  <section id="abschluss">
+    <h2>5. Scheitelpunkt einer verschobenen Parabel</h2>
+    <p>Hier ist die Normalparabel verschoben. Lies am Graphen zuerst die <i>x</i>-Koordinate und dann die <i>y</i>-Koordinate des Scheitelpunkts ab.</p>
+    <div class="reference-layout">
+      <canvas id="shifted-graph" width="664" height="800" role="img" aria-label="Nach oben geöffnete Parabel. Ihre Äste verlaufen durch die Gitterpunkte bei x gleich minus zwei und x gleich null jeweils auf Höhe drei.">
+        Die nach oben geöffnete Parabel verläuft durch (−2 | 3) und (0 | 3). Ihre Form entspricht der Normalparabel.
+      </canvas>
+      <div id="final-question"></div>
+    </div>
+  </section>
+</main>
+<script>
+  'use strict';
+
+  function feedback(element, message, tone = '') {
+    element.textContent = message;
+    element.dataset.tone = tone;
+  }
+
+  const tableForm = document.querySelector('#table-form');
+  const tableFields = [...tableForm.querySelectorAll('input')];
+  const tableFeedback = document.querySelector('#table-feedback');
+
+  tableForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    let numberCorrect = 0;
+    for (const field of tableFields) {
+      const entry = field.value.trim().replace('−', '-').replace(',', '.');
+      const correct = /^-?[0-9]+(?:\.[0-9]+)?$/.test(entry) && Number(entry) === Number(field.dataset.x) ** 2;
+      field.classList.toggle('good', correct);
+      field.classList.toggle('bad', !correct);
+      field.setAttribute('aria-invalid', String(!correct));
+      numberCorrect += Number(correct);
+    }
+    if (numberCorrect === tableFields.length) {
+      feedback(tableFeedback, 'Alle sieben Funktionswerte stimmen.', 'good');
+    } else {
+      feedback(tableFeedback, numberCorrect + ' von 7 Werten stimmen. Prüfe die markierten Felder. Beim Quadrieren multiplizierst du die eingesetzte Zahl mit sich selbst.', 'bad');
+    }
+  });
+
+  tableForm.addEventListener('input', (event) => {
+    event.target.classList.remove('good', 'bad');
+    event.target.removeAttribute('aria-invalid');
+    feedback(tableFeedback, '');
+  });
+
+  const canvas = document.querySelector('#graph');
+  const context = canvas.getContext('2d');
+  const pointList = document.querySelector('#points');
+  const graphFeedback = document.querySelector('#graph-feedback');
+  const pointForm = document.querySelector('#point-form');
+  const pointX = document.querySelector('#point-x');
+  const pointY = document.querySelector('#point-y');
+  const placedPoints = new Map();
+  const expectedPoints = new Set(tableFields.map((field) => {
+    const x = Number(field.dataset.x);
+    return x + ',' + (x ** 2);
+  }));
+  const grid = { step: 32, originX: 166, originY: 350, minX: -4, maxX: 4, minY: -1, maxY: 10 };
+  let showCurve = false;
+
+  function xPixel(x) { return grid.originX + grid.step * x; }
+  function yPixel(y) { return grid.originY - grid.step * y; }
+
+  function line(context, fromX, fromY, toX, toY) {
+    context.beginPath();
+    context.moveTo(fromX, fromY);
+    context.lineTo(toX, toY);
+    context.stroke();
+  }
+
+  function drawGraph(context, { points = [], curve } = {}) {
+    context.setTransform(2, 0, 0, 2, 0, 0);
+    context.clearRect(0, 0, 332, 400);
+    context.lineWidth = 1;
+    context.strokeStyle = '#d5deeb';
+    for (let x = grid.minX; x <= grid.maxX; x += 1) {
+      line(context, xPixel(x), yPixel(grid.minY), xPixel(x), yPixel(grid.maxY));
+    }
+    for (let y = grid.minY; y <= grid.maxY; y += 1) {
+      line(context, xPixel(grid.minX), yPixel(y), xPixel(grid.maxX), yPixel(y));
+    }
+
+    context.strokeStyle = '#344762';
+    context.lineWidth = 1.6;
+    line(context, 32, yPixel(0), 308, yPixel(0));
+    line(context, 301, yPixel(0) - 4, 308, yPixel(0));
+    line(context, 301, yPixel(0) + 4, 308, yPixel(0));
+    line(context, xPixel(0), 385, xPixel(0), 17);
+    line(context, xPixel(0) - 4, 24, xPixel(0), 17);
+    line(context, xPixel(0) + 4, 24, xPixel(0), 17);
+
+    context.fillStyle = '#344762';
+    context.font = '12px system-ui, sans-serif';
+    context.textAlign = 'center';
+    for (let x = grid.minX; x <= grid.maxX; x += 1) {
+      if (x !== 0) context.fillText(String(x).replace('-', '−'), xPixel(x), yPixel(0) + 17);
+    }
+    context.textAlign = 'right';
+    for (let y = grid.minY; y <= grid.maxY; y += 1) {
+      const label = String(y).replace('-', '−');
+      context.fillText(label, xPixel(0) - 7, yPixel(y) + (y === 0 ? 17 : 4));
+    }
+    context.font = 'italic 15px Georgia, serif';
+    context.fillText('x', 320, yPixel(0) + 5);
+    context.fillText('y', xPixel(0) - 8, 20);
+
+    if (curve) {
+      const [shiftX, shiftY] = curve;
+      const edgeX = Math.sqrt(grid.maxY - shiftY);
+      context.beginPath();
+      for (let i = 0; i <= 160; i += 1) {
+        const x = edgeX * (i / 80 - 1);
+        const point = [xPixel(x + shiftX), yPixel(x * x + shiftY)];
+        if (i === 0) context.moveTo(...point);
+        else context.lineTo(...point);
+      }
+      context.strokeStyle = '#246b54';
+      context.lineWidth = 2.8;
+      context.stroke();
+    }
+
+    context.fillStyle = '#204e86';
+    for (const [x, y] of points) {
+      context.beginPath();
+      context.arc(xPixel(x), yPixel(y), 5, 0, 2 * Math.PI);
+      context.fill();
+    }
+  }
+
+  function drawExerciseGraph() {
+    drawGraph(context, { points: placedPoints.values(), curve: showCurve ? [0, 0] : undefined });
+  }
+
+  function updatePoints() {
+    const points = [...placedPoints.values()].sort(([x1, y1], [x2, y2]) => x1 - x2 || y1 - y2);
+    pointList.textContent = points.length
+      ? 'Gesetzte Punkte (' + points.length + ' von 7 benötigt): ' + points.map(([x, y]) => '(' + x + ' | ' + y + ')').join(', ')
+      : 'Noch keine Punkte gesetzt.';
+    drawExerciseGraph();
+  }
+
+  function togglePoint(x, y) {
+    const key = x + ',' + y;
+    if (placedPoints.has(key)) placedPoints.delete(key);
+    else placedPoints.set(key, [x, y]);
+    showCurve = false;
+    feedback(graphFeedback, '');
+    updatePoints();
+  }
+
+  canvas.addEventListener('click', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    const px = (event.clientX - rect.left - canvas.clientLeft) * 332 / canvas.clientWidth;
+    const py = (event.clientY - rect.top - canvas.clientTop) * 400 / canvas.clientHeight;
+    const x = Math.round((px - grid.originX) / grid.step);
+    const y = Math.round((grid.originY - py) / grid.step);
+    if (x < grid.minX || x > grid.maxX || y < grid.minY || y > grid.maxY) return;
+    if (Math.hypot(px - xPixel(x), py - yPixel(y)) > 19) {
+      feedback(graphFeedback, 'Tippe etwas näher an den gewünschten Gitterpunkt.');
+      return;
+    }
+    togglePoint(x, y);
+  });
+
+  pointForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    togglePoint(pointX.valueAsNumber, pointY.valueAsNumber);
+    pointForm.reset();
+    pointX.focus();
+  });
+
+  document.querySelector('#check-points').addEventListener('click', () => {
+    const correct = [...placedPoints.keys()].filter((key) => expectedPoints.has(key)).length;
+    const extra = placedPoints.size - correct;
+    showCurve = correct === expectedPoints.size && extra === 0;
+    if (showCurve) {
+      feedback(graphFeedback, 'Alle sieben Punkte stimmen. Die grüne Kurve zeigt, wie die Parabel durch deine Punkte verläuft.', 'good');
+    } else {
+      const misplaced = extra === 0 ? '' : ' Überzählige Punkte: ' + extra + '.';
+      feedback(graphFeedback, correct + ' von 7 gesuchten Punkten stimmen.' + misplaced + ' Vergleiche die Punkte mit deiner Wertetabelle.', 'bad');
+    }
+    drawExerciseGraph();
+  });
+
+  document.querySelector('#clear-points').addEventListener('click', () => {
+    placedPoints.clear();
+    showCurve = false;
+    feedback(graphFeedback, '');
+    updatePoints();
+  });
+
+  drawExerciseGraph();
+  drawGraph(document.querySelector('#model-graph').getContext('2d'), {
+    points: [-2, -1, 0, 1, 2].map((x) => [x, x ** 2]),
+    curve: [0, 0]
+  });
+  drawGraph(document.querySelector('#shifted-graph').getContext('2d'), { curve: [-1, 2] });
+
+  const coreQuestions = [
+    {
+      question: 'Welches Wertepaar gehört zum Graphen?',
+      options: ['(−2 | −4)', '(−2 | 4)', '(4 | −2)'],
+      correct: 1,
+      hint: 'Berechne (−2) · (−2). Der x-Wert steht im Wertepaar vorne.',
+      explanation: 'Genau. (−2)² = (−2) · (−2) = 4.'
+    },
+    {
+      question: 'Wo liegt der Scheitelpunkt der Normalparabel?',
+      options: ['Bei S(0 | 1)', 'Bei S(1 | 1)', 'Bei S(0 | 0)'],
+      correct: 2,
+      hint: 'Suche den tiefsten Punkt deiner Zeichnung und lies beide Koordinaten ab.',
+      explanation: 'Genau. Bei x = 0 ist f(x) am kleinsten. Der kleinste Funktionswert ist 0.'
+    },
+    {
+      question: 'Welche Gerade ist die Symmetrieachse der Normalparabel?',
+      options: ['Die y-Achse (x = 0)', 'Die x-Achse (y = 0)', 'Die Gerade y = x'],
+      correct: 0,
+      hint: 'Welche Achse liegt genau zwischen den Punkten (−2 | 4) und (2 | 4)?',
+      explanation: 'Genau. Die Punkte zu x und −x liegen auf gleicher Höhe und gleich weit von der y-Achse entfernt.'
+    },
+    {
+      question: 'Wie verläuft die Normalparabel von links nach rechts?',
+      options: ['Sie steigt überall.', 'Sie steigt bis zum Scheitelpunkt und fällt danach.', 'Sie fällt bis zum Scheitelpunkt und steigt danach.'],
+      correct: 2,
+      hint: 'Gehe in deiner Zeichnung vom Punkt (−3 | 9) über (0 | 0) nach (3 | 9).',
+      explanation: 'Genau. Am Scheitelpunkt wechselt der Graph vom Fallen zum Steigen.'
+    },
+    {
+      question: 'Was haben die Normalparabel und die Parabel vom Kaninchengehege gemeinsam?',
+      context: 'Beim Gehege hatte der Graph seinen höchsten Punkt bei S(5 | 50). Links und rechts von x = 5 lagen passende Punkte auf derselben Höhe.',
+      options: ['Beide haben dieselbe Symmetrieachse.', 'Beide sind achsensymmetrisch.', 'Beide haben einen Hochpunkt.'],
+      correct: 1,
+      hint: 'Vergleiche, wie die beiden Graphen links und rechts von ihrer jeweiligen Mitte aussehen.',
+      explanation: 'Genau. Beide sind achsensymmetrisch. Die Normalparabel ist nach oben geöffnet und hat einen Tiefpunkt. Die Gehegeparabel ist nach unten geöffnet und hat einen Hochpunkt.'
+    }
+  ];
+
+  const advancedQuestions = [
+    {
+      question: 'Welche beiden x-Werte liefern den Funktionswert 6,25?',
+      options: ['−3 und 3', '−2,5 und 2,5', '−6,25 und 6,25'],
+      correct: 1,
+      hint: 'Der Wert 6,25 liegt zwischen 4 und 9. Prüfe eine Zahl zwischen 2 und 3 und nutze die Symmetrie.',
+      explanation: 'Genau. 2,5 · 2,5 = 6,25. Das Quadrat von −2,5 hat denselben Wert.'
+    },
+    {
+      question: 'Ein Punkt P(a | 7) liegt auf der Normalparabel. Welcher weitere Punkt liegt sicher darauf?',
+      options: ['(7 | a)', '(a | −7)', '(−a | 7)'],
+      correct: 2,
+      hint: 'Spiegele P an der y-Achse. Welche Koordinate verändert dabei ihr Vorzeichen?',
+      explanation: 'Genau. Beim Spiegeln an der y-Achse wechselt a sein Vorzeichen, während der Funktionswert 7 gleich bleibt.'
+    },
+    {
+      question: 'Welche Gleichung begründet die Symmetrie für jeden x-Wert?',
+      options: ['(−x)² = x²', '(−x)² = −x²', '(−x)² = 2x'],
+      correct: 0,
+      hint: 'Schreibe (−x)² als Produkt aus zwei gleichen Faktoren.',
+      explanation: 'Genau. (−x) · (−x) = x · x. Darum liegen die Punkte zu x und −x immer auf derselben Höhe.'
+    }
+  ];
+
+  function addQuestions(container, questions, group) {
+    questions.forEach((question, index) => {
+      const form = document.createElement('form');
+      const fieldset = document.createElement('fieldset');
+      const legend = document.createElement('legend');
+      legend.textContent = question.question;
+      fieldset.append(legend);
+      if (question.context) {
+        const paragraph = document.createElement('p');
+        paragraph.className = 'small';
+        paragraph.textContent = question.context;
+        fieldset.append(paragraph);
+      }
+      question.options.forEach((option, optionIndex) => {
+        const label = document.createElement('label');
+        label.className = 'choice';
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = group + '-' + index;
+        radio.value = optionIndex;
+        const labelText = document.createElement('span');
+        labelText.textContent = option;
+        label.append(radio, labelText);
+        fieldset.append(label);
+      });
+      const button = document.createElement('button');
+      button.type = 'submit';
+      button.className = 'secondary';
+      button.textContent = 'Antwort prüfen';
+      const result = document.createElement('p');
+      result.className = 'feedback';
+      result.setAttribute('role', 'status');
+      fieldset.append(button, result);
+      form.append(fieldset);
+      form.addEventListener('change', () => feedback(result, ''));
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const selected = form.querySelector('input:checked');
+        if (!selected) feedback(result, 'Wähle zuerst eine Antwort.');
+        else if (Number(selected.value) === question.correct) feedback(result, question.explanation, 'good');
+        else feedback(result, 'Schau noch einmal hin. ' + question.hint, 'bad');
+      });
+      container.append(form);
+    });
+  }
+
+  addQuestions(document.querySelector('#core-questions'), coreQuestions, 'core');
+  addQuestions(document.querySelector('#advanced-questions'), advancedQuestions, 'advanced');
+  addQuestions(document.querySelector('#final-question'), [{
+    question: 'Welche Koordinaten hat der Scheitelpunkt?',
+    options: ['S(1 | 2)', 'S(2 | −1)', 'S(−1 | 2)', 'S(−1 | 0)'],
+    correct: 2,
+    hint: 'Suche den tiefsten Punkt. Lies seine Position auf beiden Achsen ab. Im Koordinatenpaar steht x vorne.',
+    explanation: 'Genau. Der tiefste Punkt liegt eine Einheit links von der y-Achse und zwei Einheiten über der x-Achse. Also ist der Scheitelpunkt S(−1 | 2).'
+  }], 'final');
+</script>
+</body>
+</html>
