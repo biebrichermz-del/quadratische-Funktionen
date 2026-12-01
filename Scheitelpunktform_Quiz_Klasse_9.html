@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Scheitelpunktform im Quiz | Mathematik Klasse 9</title>
+<style>
+  :root { color-scheme: light; --ink: #17243b; --muted: #46566b; --paper: #f3f5f8; --line: #cdd7e3; --navy: #18365a; --blue: #204e86; --green: #165c47; --mint: #e7f2eb; --warm: #fbf3e5; --error: #8b3020; }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.55 system-ui, sans-serif; }
+  header { background: var(--navy); color: white; }
+  .wrap { width: min(940px, 100% - 2rem); margin-inline: auto; }
+  header .wrap { padding-block: 2rem 1.8rem; }
+  .subject { color: #d3e2f5; font-size: .9rem; font-weight: 650; margin: 0; }
+  h1, h2, h3 { line-height: 1.22; text-wrap: balance; }
+  h1 { font-size: clamp(2.15rem, 6vw, 3.25rem); margin: .25rem 0 .45rem; letter-spacing: -.035em; }
+  h2 { font-size: clamp(1.35rem, 3.5vw, 1.75rem); margin: 0 0 .6rem; letter-spacing: -.02em; }
+  h3 { font-size: 1.05rem; margin: 0 0 .6rem; }
+  p { margin: .5rem 0 .85rem; }
+  header p:last-child { margin-bottom: 0; color: #e8eff9; }
+  nav { border-bottom: 1px solid var(--line); background: white; }
+  nav .wrap { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; padding-block: .65rem; }
+  nav a { color: var(--blue); font-size: .94rem; font-weight: 650; text-underline-offset: .18em; }
+  main { padding-block: .9rem 2rem; }
+  section { background: white; border: 1px solid var(--line); border-radius: 14px; padding: clamp(1rem, 3.2vw, 1.75rem); margin-block: 1rem; }
+  .formula { font-family: Georgia, serif; font-size: 1.14em; }
+  .formula-line { font-size: clamp(1.25rem, 4vw, 1.6rem); font-weight: 650; line-height: 1.35; }
+  .note { background: #edf3fa; border-left: 3px solid #5379a9; border-radius: 3px 8px 8px 3px; padding: .65rem .85rem; }
+  .table-scroll { overflow-x: auto; margin-block: .9rem; }
+  table { width: 100%; max-width: 650px; border-collapse: collapse; table-layout: fixed; }
+  th, td { padding: .45rem .14rem; border: 1px solid var(--line); text-align: center; }
+  th { background: #edf3fa; font-weight: 650; }
+  th[scope="row"] { width: clamp(2.65rem, 8vw, 4.3rem); }
+  button { border: 1px solid var(--blue); border-radius: 7px; background: var(--blue); color: white; padding: .56rem .8rem; min-height: 2.65rem; cursor: pointer; font: inherit; font-weight: 650; line-height: 1.25; }
+  button.secondary { background: white; color: var(--blue); }
+  button:hover { filter: brightness(.92); }
+  :focus-visible { outline: 3px solid #b66b09; outline-offset: 3px; }
+  .feedback { margin: .5rem 0 0; }
+  .feedback:empty { margin: 0; }
+  .feedback[data-tone="good"] { color: var(--green); font-weight: 650; }
+  .feedback[data-tone="bad"] { color: var(--error); font-weight: 650; }
+  figure { margin: 0; }
+  canvas { width: 100%; height: auto; display: block; background: white; border: 1px solid var(--line); border-radius: 9px; }
+  figcaption { color: var(--muted); font-size: .87rem; margin-top: .55rem; }
+  input[type="radio"] { accent-color: var(--blue); width: 1.12rem; height: 1.12rem; }
+  .small { color: var(--muted); font-size: .93rem; }
+  ol, ul { padding-inline-start: 1.4rem; }
+  li + li { margin-top: .35rem; }
+  fieldset { border: 1px solid var(--line); border-radius: 9px; padding: .6rem .8rem .75rem; min-inline-size: 0; margin: .85rem 0; }
+  legend { padding-inline: .3rem; max-width: 100%; font-weight: 700; }
+  .choice { display: flex; align-items: start; gap: .55rem; padding: .28rem .3rem; border-radius: 5px; cursor: pointer; }
+  .choice:hover, .choice:focus-within { background: #edf3fa; }
+  .choice input { flex: 0 0 auto; margin: .33rem 0 0; }
+  fieldset button { margin-top: .5rem; }
+  #vertiefung { background: var(--warm); border-color: #e1d3bd; }
+  #vertiefung fieldset { background: white; }
+  @media print {
+    body, header, section { color: black; background: white; }
+    header .subject, header p:last-child { color: black; }
+    nav, button { display: none; }
+    fieldset, figure { break-inside: avoid; }
+  }
+  .hero-formula { font-family: Georgia, serif; font-size: clamp(1.25rem, 4vw, 1.65rem); margin: .45rem 0 .55rem; }
+  .progress-box { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; padding: .8rem 1rem; background: var(--mint); border: 1px solid #bed6ca; border-radius: 9px; }
+  progress { accent-color: var(--green); width: min(100%, 15rem); height: 1rem; }
+  .quiz-figure { max-width: 380px; margin-block: .6rem .8rem; }
+  fieldset .table-scroll { max-width: 430px; }
+  .choice input:disabled + span { color: var(--muted); }
+  button:disabled { opacity: .8; cursor: default; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="subject">Mathematik · Klasse 9</p>
+    <h1>Die Scheitelpunktform im Quiz</h1>
+    <p class="hero-formula"><i>f</i>(<i>x</i>) = <i>a</i>(<i>x</i> − <i>d</i>)² + <i>e</i></p>
+    <p>Bestimme Scheitelpunkte, untersuche die Wirkung der Parameter und ordne Funktionsterme zu.</p>
+  </div>
+</header>
+<nav aria-label="Abschnitte">
+  <div class="wrap">
+    <a href="#grundlagen">Grundlagen</a>
+    <a href="#terme">Terme lesen</a>
+    <a href="#zuordnen">Terme bestimmen</a>
+    <a href="#vertiefung">Vertiefung</a>
+  </div>
+</nav>
+<main class="wrap">
+  <p>Wähle zu jeder Frage genau eine Antwort. Wenn deine Antwort falsch ist, bekommst du einen Hinweis und kannst es noch einmal versuchen.</p>
+  <div class="progress-box">
+    <progress id="quiz-progress" value="0" max="22" aria-label="Gelöste Aufgaben"></progress>
+    <strong id="quiz-count" role="status">0 von 22 Aufgaben gelöst</strong>
+  </div>
+  <noscript><p class="note">Aktiviere JavaScript in deinem Browser, um die Aufgaben anzuzeigen und deine Antworten zu prüfen.</p></noscript>
+  <section id="grundlagen">
+    <h2>1. Die Parameter im Blick</h2>
+    <div id="basics-questions"></div>
+  </section>
+  <section id="terme">
+    <h2>2. Funktionsterme lesen</h2>
+    <div id="reading-questions"></div>
+  </section>
+  <section id="zuordnen">
+    <h2>3. Funktionsterme bestimmen</h2>
+    <div id="matching-questions"></div>
+  </section>
+  <section id="vertiefung">
+    <h2>Vertiefung</h2>
+    <p>Begründe deine Antworten zunächst auf einem Blatt oder im Heft.</p>
+    <div id="advanced-questions"></div>
+  </section>
+</main>
+<script>
+  'use strict';
+
+  function feedback(element, message, tone = '') {
+    element.textContent = message;
+    element.dataset.tone = tone;
+  }
+
+  const basics = [
+    {
+      question: 'Wo liegt der Scheitelpunkt von f(x) = a(x − d)² + e für a ≠ 0?',
+      options: ['S(−d | e)', 'S(d | e)', 'S(e | d)'], correct: 1,
+      hint: 'Bei welchem x wird x − d null? Welcher Funktionswert bleibt dann übrig?',
+      explanation: 'Genau. Bei x = d verschwindet der Quadratanteil und f(d) = e.'
+    },
+    {
+      question: 'Welche Gerade ist die Symmetrieachse?',
+      options: ['x = d', 'x = a', 'y = e'], correct: 0,
+      hint: 'Die Symmetrieachse einer solchen Parabel ist senkrecht und geht durch den Scheitelpunkt.',
+      explanation: 'Genau. Die Gerade x = d verläuft senkrecht durch S(d | e).'
+    },
+    {
+      question: 'Wann ist die Parabel umgedreht und damit nach unten geöffnet?',
+      options: ['Wenn a < 0 gilt.', 'Wenn e < 0 gilt.', 'Wenn |a| < 1 gilt.'], correct: 0,
+      hint: 'Welches Vorzeichen sorgt dafür, dass der Quadratanteil unterhalb des Scheitelpunkts liegt?',
+      explanation: 'Genau. Bei a < 0 ist a(x − d)² für x ≠ d negativ. Der Scheitelpunkt ist dann der höchste Punkt.'
+    },
+    {
+      question: 'Wann ist die Parabel in y-Richtung gestaucht?',
+      options: ['Wenn a < 0 gilt.', 'Wenn |a| > 1 gilt.', 'Wenn 0 < |a| < 1 gilt.'], correct: 2,
+      hint: 'Beim Stauchen wird der senkrechte Abstand zur Höhe des Scheitelpunkts kleiner.',
+      explanation: 'Genau. Bei 0 < |a| < 1 ist die Parabel gestaucht und wirkt breiter.'
+    },
+    {
+      question: 'Wann ist die Parabel in y-Richtung gestreckt?',
+      options: ['Wenn |a| = 1 gilt.', 'Wenn |a| > 1 gilt.', 'Wenn d > 1 gilt.'], correct: 1,
+      hint: 'Sowohl a = 2 als auch a = −2 ergeben eine gestreckte Parabel. Was haben diese Werte gemeinsam?',
+      explanation: 'Genau. Entscheidend ist |a| > 1. Das Vorzeichen bestimmt die Öffnung.'
+    },
+    {
+      question: 'Was entsteht, wenn a = 0 ist?',
+      options: ['Eine nach unten geöffnete Parabel.', 'Die senkrechte Gerade x = d.', 'Die waagerechte Gerade y = e.'], correct: 2,
+      hint: 'Setze 0 für a ein und vereinfache.',
+      explanation: 'Genau. Der Quadratanteil fällt weg. Es gilt f(x) = e für alle x.'
+    }
+  ];
+
+  const reading = [
+    {
+      question: 'Welche Werte haben a, d und e bei f(x) = −2(x + 3)² − 4?',
+      options: ['a = −2, d = 3, e = −4', 'a = 2, d = −3, e = −4', 'a = −2, d = −3, e = −4'], correct: 2,
+      hint: 'Schreibe x + 3 als x − (−3). Achte auch auf das Vorzeichen vor der Klammer.',
+      explanation: 'Genau. Es gilt a = −2, d = −3 und e = −4.'
+    },
+    {
+      question: 'Welche Beschreibung passt zu f(x) = −0,5(x − 4)² + 5?',
+      options: ['S(4 | 5), umgedreht und gestaucht', 'S(−4 | 5), umgedreht und gestaucht', 'S(4 | 5), umgedreht und gestreckt'], correct: 0,
+      hint: 'Bestimme zuerst, wann die Klammer null wird. Vergleiche dann |−0,5| mit 1.',
+      explanation: 'Genau. Bei x = 4 ist f(x) = 5. a ist negativ und 0 < |a| < 1.'
+    },
+    {
+      question: 'Was gilt für f(x) = −(x + 2)² + 1?',
+      options: ['Sie ist nach unten geöffnet und gestaucht.', 'Sie ist nach oben geöffnet und so breit wie die Normalparabel.', 'Sie ist nach unten geöffnet und so breit wie die Normalparabel.'], correct: 2,
+      hint: 'Ein Minuszeichen allein vor dem Quadrat steht für den Faktor −1.',
+      explanation: 'Genau. a = −1 kehrt die Öffnung um. Bei |a| = 1 ändert sich die Breite nicht.'
+    },
+    {
+      question: 'Wo liegt der Scheitelpunkt von f(x) = 3x² − 2?',
+      options: ['S(3 | −2)', 'S(0 | −2)', 'S(−2 | 0)'], correct: 1,
+      hint: 'Schreibe x² als (x − 0)².',
+      explanation: 'Genau. Es gilt d = 0 und e = −2. Die 3 ist der Streckfaktor.'
+    },
+    {
+      question: 'Welche Aussage passt zu f(x) = 0,25(x − 2)² − 3?',
+      options: ['S(2 | −3) ist ein Tiefpunkt. Die Parabel ist gestaucht.', 'S(2 | −3) ist ein Hochpunkt. Die Parabel ist gestaucht.', 'S(−2 | −3) ist ein Tiefpunkt. Die Parabel ist gestreckt.'], correct: 0,
+      hint: 'Prüfe das Vorzeichen und den Betrag von 0,25. Wann ist x − 2 gleich null?',
+      explanation: 'Genau. a > 0 bedeutet Tiefpunkt. Wegen 0 < |a| < 1 ist die Parabel gestaucht.'
+    },
+    {
+      question: 'Was ändert sich von f(x) = 2(x − 1)² + 3 zu g(x) = 2(x + 2)² + 3?',
+      options: ['Der Scheitelpunkt wandert 3 Einheiten nach oben.', 'Der Scheitelpunkt wandert 3 Einheiten nach links.', 'Der Scheitelpunkt wandert 1 Einheit nach rechts.'], correct: 1,
+      hint: 'Vergleiche die x-Koordinaten beider Scheitelpunkte.',
+      explanation: 'Genau. Der Scheitelpunkt wandert von (1 | 3) nach (−2 | 3). a und e bleiben gleich.'
+    },
+    {
+      question: 'Welchen Funktionswert hat f(x) = −2(x − 1)² + 3 bei x = 3?',
+      options: ['−1', '−5', '11'], correct: 1,
+      hint: 'Berechne nacheinander 3 − 1, sein Quadrat und das Produkt mit −2. Addiere zuletzt 3.',
+      explanation: 'Genau. f(3) = −2 · 2² + 3 = −8 + 3 = −5.'
+    }
+  ];
+
+  const matching = [
+    {
+      question: 'Welcher Term gehört zu S(−2 | 4) und a = 3?',
+      options: ['f(x) = 3(x + 4)² − 2', 'f(x) = 3(x − 2)² + 4', 'f(x) = 3(x + 2)² + 4'], correct: 2,
+      hint: 'Setze d = −2 und e = 4 ein. Die Klammer soll bei x = −2 null werden.',
+      explanation: 'Genau. Aus x − (−2) wird x + 2. Der Faktor 3 steht vor dem Quadrat.'
+    },
+    {
+      question: 'Welcher Term gehört zu einer umgedrehten, gestauchten Parabel mit S(2 | −1)?',
+      options: ['f(x) = −0,5(x − 2)² − 1', 'f(x) = 0,5(x − 2)² − 1', 'f(x) = −2(x − 2)² − 1'], correct: 0,
+      hint: 'Gesucht sind a < 0, 0 < |a| < 1, d = 2 und e = −1.',
+      explanation: 'Genau. −0,5 ist negativ und sein Betrag ist kleiner als 1.'
+    },
+    {
+      question: 'Welchen Scheitelpunkt hat der abgebildete Graph?',
+      graph: { a: 1, d: -2, e: 1, description: 'Die Parabel öffnet sich nach oben. Ihr markierter Tiefpunkt liegt zwei Einheiten links der y-Achse und eine Einheit über der x-Achse.' },
+      options: ['S(2 | 1)', 'S(−2 | 1)', 'S(1 | −2)'], correct: 1,
+      hint: 'Lies zuerst die waagerechte und dann die senkrechte Koordinate des markierten Punkts ab.',
+      explanation: 'Genau. Der Punkt liegt zwei Einheiten links und eine Einheit über dem Ursprung.'
+    },
+    {
+      question: 'Welcher Streckfaktor passt zu diesem Graphen?',
+      graph: { a: -0.5, d: 1, e: 3, point: [3, 1], description: 'Die Parabel ist nach unten geöffnet. Der markierte Scheitelpunkt liegt bei S(1 | 3). Der zweite markierte Punkt P liegt bei (3 | 1).' },
+      options: ['a = −0,5', 'a = −2', 'a = 0,5'], correct: 0,
+      hint: 'Lies S(1 | 3) und P(3 | 1) ab. Setze P in f(x) = a(x − 1)² + 3 ein.',
+      explanation: 'Genau. Aus 1 = a · 4 + 3 folgt 4a = −2 und damit a = −0,5.'
+    },
+    {
+      question: 'Welcher Funktionsterm passt zu dieser Wertetabelle?',
+      table: { x: ['−1', '0', '1', '2', '3'], y: ['−6', '0', '2', '0', '−6'] },
+      options: ['f(x) = 2(x − 1)² + 2', 'f(x) = −2(x + 1)² + 2', 'f(x) = −2(x − 1)² + 2'], correct: 2,
+      hint: 'Bestimme aus den gleichen Funktionswerten die Symmetrieachse. Setze anschließend x = 0 in einen der Terme ein.',
+      explanation: 'Genau. Die Tabelle ist symmetrisch zu x = 1. Dort ist f(1) = 2. Aus f(0) = 0 folgt a = −2.'
+    },
+    {
+      question: 'Eine Parabel hat den Scheitelpunkt S(2 | −1) und geht durch P(4 | 7). Wie lautet der Term?',
+      options: ['f(x) = 2(x − 2)² − 1', 'f(x) = 4(x − 2)² − 1', 'f(x) = 2(x + 2)² − 1'], correct: 0,
+      hint: 'Der Scheitelpunkt liefert f(x) = a(x − 2)² − 1. Setze P ein und löse nach a auf.',
+      explanation: 'Genau. Aus 7 = 4a − 1 folgt 8 = 4a und damit a = 2.'
+    }
+  ];
+
+  const advanced = [
+    {
+      question: 'Zwei Punkte der Parabel sind P(−1 | −1) und Q(5 | −1). Der höchste Funktionswert ist 2. Wie lautet ihr Term?',
+      options: ['f(x) = −⅓(x + 2)² + 2', 'f(x) = −⅓(x − 2)² + 2', 'f(x) = −3(x − 2)² + 2'], correct: 1,
+      hint: 'Die Symmetrieachse liegt genau zwischen den x-Koordinaten von P und Q. Nutze anschließend einen der beiden Punkte.',
+      explanation: 'Genau. Die Mitte von −1 und 5 ist 2. Damit ist S(2 | 2). Aus −1 = 9a + 2 folgt a = −⅓.'
+    },
+    {
+      question: 'Bei welchen x-Werten schneidet f(x) = 2(x − 3)² − 8 die x-Achse?',
+      options: ['Bei x = −1 und x = 7.', 'Bei x = 2 und x = 4.', 'Bei x = 1 und x = 5.'], correct: 2,
+      hint: 'Setze f(x) = 0. Welches Quadrat muss (x − 3)² dann ergeben?',
+      explanation: 'Genau. Es gilt (x − 3)² = 4. Also hat x den Abstand 2 von 3. Das ergibt x = 1 und x = 5.'
+    },
+    {
+      question: 'An welcher Geraden muss man f(x) = 2(x − 1)² + 4 spiegeln, um g(x) = −2(x − 1)² + 4 zu erhalten?',
+      options: ['An der x-Achse.', 'An der Geraden y = 4.', 'An der Geraden x = 1.'], correct: 1,
+      hint: 'Beide Graphen haben denselben Scheitelpunkt. Die Spiegelachse muss durch ihn verlaufen und die Öffnung umkehren.',
+      explanation: 'Genau. Beide Scheitelpunkte liegen bei S(1 | 4). Bei jedem x liegen die beiden Funktionswerte gleich weit oberhalb und unterhalb von y = 4.'
+    }
+  ];
+
+  function signed(number) {
+    return String(number).replace('-', '−').replace('.', ',');
+  }
+
+  function drawParabola(canvas, { a, d, e, point }) {
+    const grid = { minX: -5, maxX: 5, minY: -4, maxY: 6 };
+    const context = canvas.getContext('2d');
+    const width = canvas.width / 2;
+    const height = canvas.height / 2;
+    const step = Math.min((width - 72) / (grid.maxX - grid.minX), (height - 62) / (grid.maxY - grid.minY));
+    const xPixel = (x) => width / 2 + step * (x - (grid.minX + grid.maxX) / 2);
+    const yPixel = (y) => height / 2 - step * (y - (grid.minY + grid.maxY) / 2);
+    const left = xPixel(grid.minX);
+    const right = xPixel(grid.maxX);
+    const top = yPixel(grid.maxY);
+    const bottom = yPixel(grid.minY);
+    context.setTransform(2, 0, 0, 2, 0, 0);
+    context.clearRect(0, 0, width, height);
+
+    function line(x1, y1, x2, y2) {
+      context.beginPath();
+      context.moveTo(x1, y1);
+      context.lineTo(x2, y2);
+      context.stroke();
+    }
+
+    context.strokeStyle = '#d5deeb';
+    context.lineWidth = 1;
+    for (let x = grid.minX; x <= grid.maxX; x++) line(xPixel(x), top, xPixel(x), bottom);
+    for (let y = grid.minY; y <= grid.maxY; y++) line(left, yPixel(y), right, yPixel(y));
+    context.strokeStyle = '#344762';
+    context.lineWidth = 1.6;
+    line(left - 7, yPixel(0), right + 13, yPixel(0));
+    line(right + 7, yPixel(0) - 4, right + 13, yPixel(0));
+    line(right + 7, yPixel(0) + 4, right + 13, yPixel(0));
+    line(xPixel(0), bottom + 7, xPixel(0), top - 13);
+    line(xPixel(0) - 4, top - 7, xPixel(0), top - 13);
+    line(xPixel(0) + 4, top - 7, xPixel(0), top - 13);
+
+    context.fillStyle = '#344762';
+    context.font = '14px system-ui, sans-serif';
+    context.textAlign = 'center';
+    for (let x = grid.minX; x <= grid.maxX; x++) {
+      if (x !== 0) context.fillText(signed(x), xPixel(x), yPixel(0) + 17);
+    }
+    context.textAlign = 'right';
+    for (let y = grid.minY; y <= grid.maxY; y++) {
+      context.fillText(signed(y), xPixel(0) - 6, yPixel(y) + (y === 0 ? 17 : 5));
+    }
+    context.font = 'italic 17px Georgia, serif';
+    context.fillText('x', right + 29, yPixel(0) + 5);
+    context.fillText('y', xPixel(0) - 9, top - 10);
+
+    function f(x) {
+      return a * (x - d) ** 2 + e;
+    }
+
+    const bound = a > 0 ? grid.maxY : grid.minY;
+    const halfWidth = Math.sqrt((bound - e) / a);
+    const start = Math.max(grid.minX, d - halfWidth);
+    const end = Math.min(grid.maxX, d + halfWidth);
+    context.beginPath();
+    context.moveTo(xPixel(start), yPixel(f(start)));
+    for (let i = 1; i <= 160; i++) {
+      const x = start + (end - start) * i / 160;
+      context.lineTo(xPixel(x), yPixel(f(x)));
+    }
+    context.strokeStyle = '#204e86';
+    context.lineWidth = 3.2;
+    context.stroke();
+
+    function dot(x, y, radius, color) {
+      context.beginPath();
+      context.arc(xPixel(x), yPixel(y), radius, 0, 2 * Math.PI);
+      context.fillStyle = color;
+      context.fill();
+    }
+
+    dot(d, e, 6.4, '#a23f16');
+    if (point) {
+      const [x, y] = point;
+      dot(x, y, 5, '#204e86');
+      context.textAlign = 'left';
+      context.font = 'bold 15px system-ui, sans-serif';
+      context.fillText('P', xPixel(x) + 10, yPixel(y) - 6);
+    }
+  }
+
+  function addGraph(fieldset, graph) {
+    const figure = document.createElement('figure');
+    figure.className = 'quiz-figure';
+    const canvas = document.createElement('canvas');
+    canvas.width = 960;
+    canvas.height = 900;
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', graph.description);
+    canvas.textContent = graph.description;
+    figure.append(canvas);
+    if (graph.point) {
+      const caption = document.createElement('figcaption');
+      caption.textContent = 'Der orange Punkt markiert den Scheitelpunkt. P ist ein weiterer Punkt auf der Parabel.';
+      figure.append(caption);
+    }
+    drawParabola(canvas, graph);
+    fieldset.append(figure);
+  }
+
+  function addTable(fieldset, values) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'table-scroll';
+    const table = document.createElement('table');
+    table.setAttribute('aria-label', 'Wertetabelle der Parabel');
+    [['x', values.x], ['f(x)', values.y]].forEach(([name, row], index) => {
+      const group = document.createElement(index === 0 ? 'thead' : 'tbody');
+      const tr = document.createElement('tr');
+      const th = document.createElement('th');
+      th.scope = 'row';
+      th.textContent = name;
+      tr.append(th);
+      row.forEach((value) => {
+        const cell = document.createElement(index === 0 ? 'th' : 'td');
+        if (index === 0) cell.scope = 'col';
+        cell.textContent = value;
+        tr.append(cell);
+      });
+      group.append(tr);
+      table.append(group);
+    });
+    wrapper.append(table);
+    fieldset.append(wrapper);
+  }
+
+  const groups = [
+    ['basics', basics],
+    ['reading', reading],
+    ['matching', matching],
+    ['advanced', advanced]
+  ];
+  const total = groups.reduce((sum, group) => sum + group[1].length, 0);
+  const progress = document.querySelector('#quiz-progress');
+  const count = document.querySelector('#quiz-count');
+  let solved = 0;
+
+  function updateProgress() {
+    progress.max = total;
+    progress.value = solved;
+    count.textContent = solved + ' von ' + total + ' Aufgaben gelöst';
+  }
+
+  function addQuestions(container, questions, group) {
+    questions.forEach((question, index) => {
+      const form = document.createElement('form');
+      const fieldset = document.createElement('fieldset');
+      const legend = document.createElement('legend');
+      legend.textContent = question.question;
+      fieldset.append(legend);
+      if (question.graph) addGraph(fieldset, question.graph);
+      if (question.table) addTable(fieldset, question.table);
+      question.options.forEach((option, optionIndex) => {
+        const label = document.createElement('label');
+        label.className = 'choice';
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = group + '-' + index;
+        radio.value = optionIndex;
+        const labelText = document.createElement('span');
+        labelText.textContent = option;
+        label.append(radio, labelText);
+        fieldset.append(label);
+      });
+      const button = document.createElement('button');
+      button.type = 'submit';
+      button.className = 'secondary';
+      button.textContent = 'Antwort prüfen';
+      const result = document.createElement('p');
+      result.className = 'feedback';
+      result.setAttribute('role', 'status');
+      fieldset.append(button, result);
+      form.append(fieldset);
+
+      let answered = false;
+      form.addEventListener('change', () => feedback(result, ''));
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (answered) return;
+        const selected = form.querySelector('input:checked');
+        if (!selected) {
+          feedback(result, 'Wähle zuerst eine Antwort.');
+        } else if (Number(selected.value) !== question.correct) {
+          feedback(result, 'Schau noch einmal hin. ' + question.hint, 'bad');
+        } else {
+          feedback(result, question.explanation, 'good');
+          answered = true;
+          solved += 1;
+          button.textContent = 'Gelöst';
+          button.disabled = true;
+          fieldset.querySelectorAll('input').forEach((radio) => { radio.disabled = true; });
+          updateProgress();
+        }
+      });
+      container.append(form);
+    });
+  }
+
+  groups.forEach(([group, questions]) => {
+    addQuestions(document.querySelector('#' + group + '-questions'), questions, group);
+  });
+  updateProgress();
+</script>
+</body>
+</html>
