@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Streckfaktor a | Mathematik Klasse 9</title>
+<style>
+  :root { color-scheme: light; --ink: #17243b; --muted: #46566b; --paper: #f3f5f8; --line: #cdd7e3; --navy: #18365a; --blue: #204e86; --green: #165c47; --mint: #e7f2eb; --warm: #fbf3e5; --error: #8b3020; }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.55 system-ui, sans-serif; }
+  header { background: var(--navy); color: white; }
+  .wrap { width: min(940px, 100% - 2rem); margin-inline: auto; }
+  header .wrap { padding-block: 2rem 1.8rem; }
+  .subject { color: #d3e2f5; font-size: .9rem; font-weight: 650; margin: 0; }
+  h1, h2, h3 { line-height: 1.22; text-wrap: balance; }
+  h1 { font-size: clamp(2.15rem, 6vw, 3.25rem); margin: .25rem 0 .45rem; letter-spacing: -.035em; }
+  h2 { font-size: clamp(1.35rem, 3.5vw, 1.75rem); margin: 0 0 .6rem; letter-spacing: -.02em; }
+  h3 { font-size: 1.05rem; margin: 0 0 .6rem; }
+  p { margin: .5rem 0 .85rem; }
+  header p:last-child { margin-bottom: 0; color: #e8eff9; }
+  nav { border-bottom: 1px solid var(--line); background: white; }
+  nav .wrap { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; padding-block: .65rem; }
+  nav a { color: var(--blue); font-size: .94rem; font-weight: 650; text-underline-offset: .18em; }
+  main { padding-block: .9rem 2rem; }
+  section { background: white; border: 1px solid var(--line); border-radius: 14px; padding: clamp(1rem, 3.2vw, 1.75rem); margin-block: 1rem; }
+  .formula { font-family: Georgia, serif; font-size: 1.14em; }
+  .formula-line { font-size: clamp(1.25rem, 4vw, 1.6rem); font-weight: 650; line-height: 1.35; }
+  .note { background: #edf3fa; border-left: 3px solid #5379a9; border-radius: 3px 8px 8px 3px; padding: .65rem .85rem; }
+  .table-scroll { overflow-x: auto; margin-block: .9rem; }
+  table { width: 100%; max-width: 650px; border-collapse: collapse; table-layout: fixed; }
+  th, td { padding: .45rem .14rem; border: 1px solid var(--line); text-align: center; }
+  th { background: #edf3fa; font-weight: 650; }
+  th[scope="row"] { width: clamp(2.65rem, 8vw, 4.3rem); }
+  input[type="text"] { color: var(--ink); background: white; border: 1px solid #8495ae; border-radius: 6px; min-width: 0; min-height: 2.45rem; font: inherit; text-align: center; width: min(92%, 3.6rem); padding: 0; }
+  input.good { border: 2px solid var(--green); background: var(--mint); }
+  input.bad { border: 2px solid var(--error); background: #fff0eb; }
+  button { border: 1px solid var(--blue); border-radius: 7px; background: var(--blue); color: white; padding: .56rem .8rem; min-height: 2.65rem; cursor: pointer; font: inherit; font-weight: 650; line-height: 1.25; }
+  button.secondary { background: white; color: var(--blue); }
+  button:hover { filter: brightness(.92); }
+  :focus-visible { outline: 3px solid #b66b09; outline-offset: 3px; }
+  .feedback { margin: .5rem 0 0; }
+  .feedback:empty { margin: 0; }
+  .feedback[data-tone="good"] { color: var(--green); font-weight: 650; }
+  .feedback[data-tone="bad"] { color: var(--error); font-weight: 650; }
+  .graph-layout { display: grid; grid-template-columns: minmax(0, 425px) minmax(0, 1fr); gap: clamp(1rem, 4vw, 1.7rem); align-items: start; margin-top: 1rem; }
+  figure { margin: 0; }
+  canvas { width: 100%; height: auto; display: block; background: white; border: 1px solid var(--line); border-radius: 9px; }
+  figcaption { color: var(--muted); font-size: .87rem; margin-top: .55rem; }
+  .key { display: inline-flex; align-items: center; gap: .35rem; margin-right: .8rem; }
+  .key::before { content: ''; width: 1.25rem; border-top: 3px solid var(--blue); }
+  .key.reference::before { border-color: #687b91; border-top-style: dashed; }
+  .controls { background: #edf3fa; padding: .85rem 1rem; border-radius: 9px; }
+  .controls > p:first-child { margin-top: 0; }
+  .range-label { display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; font-weight: 650; }
+  .slider { margin-block: .8rem; }
+  .slider-scale { display: flex; justify-content: space-between; color: var(--muted); font-size: .85rem; }
+  .rules th[scope="row"] { width: 7rem; }
+  .rules td { text-align: left; padding: .5rem .65rem; }
+  input[type="range"] { width: 100%; min-height: 2rem; margin: 0; accent-color: var(--blue); cursor: pointer; }
+  output { font-variant-numeric: tabular-nums; }
+  input[type="radio"] { accent-color: var(--blue); width: 1.12rem; height: 1.12rem; }
+  .small { color: var(--muted); font-size: .93rem; }
+  ol, ul { padding-inline-start: 1.4rem; }
+  li + li { margin-top: .35rem; }
+  fieldset { border: 1px solid var(--line); border-radius: 9px; padding: .6rem .8rem .75rem; min-inline-size: 0; margin: .85rem 0; }
+  legend { padding-inline: .3rem; max-width: 100%; font-weight: 700; }
+  .choice { display: flex; align-items: start; gap: .55rem; padding: .28rem .3rem; border-radius: 5px; cursor: pointer; }
+  .choice:hover, .choice:focus-within { background: #edf3fa; }
+  .choice input { flex: 0 0 auto; margin: .33rem 0 0; }
+  fieldset button { margin-top: .5rem; }
+  #vertiefung { background: var(--warm); border-color: #e1d3bd; }
+  #vertiefung fieldset { background: white; }
+  #merkheft { background: var(--mint); border-color: #bed6ca; }
+  .model { background: white; border-radius: 8px; padding: .85rem 1rem; }
+  .model .graph-layout { grid-template-columns: minmax(0, 335px) minmax(0, 1fr); }
+  .model .table-scroll { margin-top: 0; }
+  .model ul { margin-block: .5rem; }
+  @media (max-width: 680px) {
+    .graph-layout, .model .graph-layout { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+    figure { width: min(100%, 425px); margin-inline: auto; }
+  }
+  @media print {
+    body, header, section { color: black; background: white; }
+    header .subject, header p:last-child { color: black; }
+    nav, button { display: none; }
+    fieldset, .model, figure { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="subject">Mathematik · Klasse 9</p>
+    <h1>Der Streckfaktor <i>a</i></h1>
+    <p>Untersuche, wann die Normalparabel gestreckt, gestaucht oder umgedreht wird.</p>
+  </div>
+</header>
+<nav aria-label="Abschnitte">
+  <div class="wrap">
+    <a href="#wertetabelle">Wertetabelle</a>
+    <a href="#regler">Schieberegler</a>
+    <a href="#regel">Streckfaktor</a>
+    <a href="#uebung">Übung</a>
+    <a href="#vertiefung">Vertiefung</a>
+    <a href="#merkheft">Merkheft</a>
+  </div>
+</nav>
+<main class="wrap">
+  <noscript><p class="note">Aktiviere JavaScript in deinem Browser, um die Graphen anzuzeigen und deine Antworten zu prüfen.</p></noscript>
+  <section id="wertetabelle">
+    <h2>1. Zwei Wertetabellen vergleichen</h2>
+    <p>Bei <span class="formula"><i>f</i>(<i>x</i>) = <i>a</i> · <i>x</i>²</span> wird der Funktionswert der Normalparabel mit dem Faktor <i>a</i> multipliziert. Berechne die Werte für <span class="formula"><i>f</i>(<i>x</i>) = −0,5 · <i>x</i>²</span>. Die Werte von <i>x</i>² stehen schon in der Tabelle.</p>
+    <p class="small">Tipp zum Einsetzen bei <i>x</i> = −2. Berechne zuerst (−2)² und multipliziere das Ergebnis mit −0,5.</p>
+    <form id="table-form">
+      <div class="table-scroll">
+        <table aria-label="Vergleich der Wertetabellen von x Quadrat und minus 0,5 mal x Quadrat">
+          <thead><tr><th scope="row"><i>x</i></th><th scope="col">−2</th><th scope="col">−1</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><i>x</i>²</th><td>4</td><td>1</td><td>0</td><td>1</td><td>4</td></tr>
+            <tr><th scope="row"><i>f</i>(<i>x</i>)</th>
+              <td><input type="text" data-x="-2" aria-label="Funktionswert bei x gleich minus zwei" autocomplete="off"></td>
+              <td><input type="text" data-x="-1" aria-label="Funktionswert bei x gleich minus eins" autocomplete="off"></td>
+              <td><input type="text" data-x="0" aria-label="Funktionswert bei x gleich null" autocomplete="off"></td>
+              <td><input type="text" data-x="1" aria-label="Funktionswert bei x gleich eins" autocomplete="off"></td>
+              <td><input type="text" data-x="2" aria-label="Funktionswert bei x gleich zwei" autocomplete="off"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <button type="submit">Wertetabelle prüfen</button>
+      <p class="feedback" id="table-feedback" role="status"></p>
+    </form>
+    <div id="discovery-questions"></div>
+  </section>
+  <section id="regler">
+    <h2>2. Den Streckfaktor ausprobieren</h2>
+    <ol>
+      <li>Stelle <i>a</i> = 2 und dann <i>a</i> = 0,5 ein. Vergleiche beide Graphen mit der gestrichelten Normalparabel. Achte beim gleichen <i>x</i>-Wert auf den Abstand zur <i>x</i>-Achse.</li>
+      <li>Stelle <i>a</i> = −0,5 ein und überprüfe deine Vermutung aus der Wertetabelle.</li>
+      <li>Wechsle von <i>a</i> = 2 zu <i>a</i> = −2. Beobachte, was sich ändert. Probiere zum Schluss auch <i>a</i> = 0 aus.</li>
+    </ol>
+    <div class="graph-layout">
+      <figure>
+        <canvas id="slider-graph" width="960" height="900" role="img" aria-label="Normalparabel und Graph von f(x) gleich a mal x zum Quadrat.">
+          Die gestrichelte Vergleichskurve ist die Normalparabel. Der durchgezogene Graph zeigt die aktuell eingestellte Funktion.
+        </canvas>
+        <figcaption><span class="key reference">Normalparabel</span> <span class="key">eingestellter Graph</span></figcaption>
+      </figure>
+      <div class="controls">
+        <p id="live-formula" class="formula formula-line" aria-live="polite">f(x) = x²</p>
+        <div class="slider">
+          <label class="range-label" for="factor"><span>Regler <i>a</i></span><output id="factor-value" for="factor">1</output></label>
+          <input type="range" id="factor" min="-4" max="4" step="0.25" value="1">
+          <div class="slider-scale" aria-hidden="true"><span>−4</span><span>0</span><span>4</span></div>
+        </div>
+        <p class="small" id="graph-status" role="status">Die beiden Parabeln liegen übereinander.</p>
+        <button type="button" class="secondary" id="reset-factor">Auf die Normalparabel zurücksetzen</button>
+      </div>
+    </div>
+    <div id="slider-questions"></div>
+  </section>
+  <section id="regel">
+    <h2>3. Vorzeichen und Betrag unterscheiden</h2>
+    <p class="formula formula-line"><i>f</i>(<i>x</i>) = <i>a</i> · <i>x</i>²</p>
+    <p>Das <strong>Vorzeichen</strong> bestimmt die Öffnung. Für <i>a</i> &gt; 0 ist die Parabel nach oben geöffnet. Für <i>a</i> &lt; 0 ist sie nach unten geöffnet, also <strong>umgedreht</strong>. Bei gleichem Betrag sind die beiden Parabeln Spiegelbilder an der <i>x</i>-Achse.</p>
+    <p>Der <strong>Betrag |<i>a</i>|</strong> gibt an, mit welchem Faktor sich für einen festen <i>x</i>-Wert der Abstand zur <i>x</i>-Achse ändert. Zum Beispiel gilt |−2| = 2 und |−0,5| = 0,5.</p>
+    <div class="table-scroll">
+      <table class="rules" aria-label="Regeln für den Betrag des Streckfaktors">
+        <tbody>
+          <tr><th scope="row">|<i>a</i>| &gt; 1</th><td>Die Parabel ist in <i>y</i>-Richtung <strong>gestreckt</strong>. Sie wirkt schmaler.</td></tr>
+          <tr><th scope="row">0 &lt; |<i>a</i>| &lt; 1</th><td>Die Parabel ist in <i>y</i>-Richtung <strong>gestaucht</strong>. Sie wirkt breiter.</td></tr>
+          <tr><th scope="row">|<i>a</i>| = 1</th><td>Die Parabel hat dieselbe Breite wie die Normalparabel.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><strong>Sonderfall <i>a</i> = 0.</strong> Es gilt <i>f</i>(<i>x</i>) = 0 für alle <i>x</i>. Der Graph ist die <i>x</i>-Achse. Für <i>a</i> ≠ 0 bleibt der Scheitelpunkt bei <i>S</i>(0 | 0).</p>
+  </section>
+  <section id="uebung">
+    <h2>4. Öffnung und Form bestimmen</h2>
+    <p>Wähle bei jeder Frage genau eine Antwort. Bestimme bei Bedarf zuerst das Vorzeichen und dann den Betrag von <i>a</i>.</p>
+    <div id="practice-questions"></div>
+  </section>
+  <section id="vertiefung">
+    <h2>Vertiefung</h2>
+    <p>Notiere zu jeder Aufgabe, die du bearbeitest, einen kurzen Rechenweg oder eine Begründung im Heft.</p>
+    <div id="advanced-questions"></div>
+  </section>
+  <section id="merkheft">
+    <h2>5. Ins Merkheft</h2>
+    <p>Übernimm Überschrift, Text, Regeln, Beispiel und Wertetabelle genau so in dein Merkheft. Zeichne die blaue Parabel mit beschrifteten Achsen und markiere ihren Scheitelpunkt.</p>
+    <div class="model">
+      <h3>Der Streckfaktor <i>a</i></h3>
+      <p>Bei <span class="formula"><i>f</i>(<i>x</i>) = <i>a</i> · <i>x</i>²</span> werden die Funktionswerte der Normalparabel mit <i>a</i> multipliziert. Für <i>a</i> ≠ 0 liegt der Scheitelpunkt bei <i>S</i>(0 | 0). Die <i>y</i>-Achse bleibt die Symmetrieachse.</p>
+      <ul>
+        <li><strong>Vorzeichen.</strong> Für <i>a</i> &gt; 0 ist die Parabel nach oben geöffnet. Für <i>a</i> &lt; 0 ist sie nach unten geöffnet, also <strong>umgedreht</strong>.</li>
+        <li><strong>|<i>a</i>| &gt; 1.</strong> Die Parabel ist in <i>y</i>-Richtung <strong>gestreckt</strong> und wirkt schmaler.</li>
+        <li><strong>0 &lt; |<i>a</i>| &lt; 1.</strong> Die Parabel ist in <i>y</i>-Richtung <strong>gestaucht</strong> und wirkt breiter.</li>
+        <li><strong>|<i>a</i>| = 1.</strong> Die Parabel hat dieselbe Breite wie die Normalparabel.</li>
+        <li><strong><i>a</i> = 0.</strong> Der Graph ist die <i>x</i>-Achse.</li>
+      </ul>
+      <p><strong>Beispiel.</strong> Bei <span class="formula"><i>f</i>(<i>x</i>) = −0,5 · <i>x</i>²</span> ist die Parabel <strong>umgedreht</strong>, weil <i>a</i> negativ ist. Sie ist <strong>gestaucht</strong>, weil 0 &lt; |−0,5| = 0,5 &lt; 1.</p>
+      <div class="graph-layout">
+        <div class="table-scroll">
+          <table aria-label="Wertetabelle zum Abschreiben">
+            <thead><tr><th scope="row"><i>x</i></th><th scope="col">−2</th><th scope="col">−1</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th></tr></thead>
+            <tbody><tr><th scope="row"><i>f</i>(<i>x</i>)</th><td>−2</td><td>−0,5</td><td>0</td><td>−0,5</td><td>−2</td></tr></tbody>
+          </table>
+        </div>
+        <figure>
+          <canvas id="model-graph" width="960" height="900" role="img" aria-label="Nach unten geöffnete, gestauchte Parabel mit den fünf Punkten der Wertetabelle und dem Scheitelpunkt im Ursprung.">
+            Nutze zum Zeichnen die Wertetabelle. Die glatte Kurve hat ihren höchsten Punkt im Ursprung.
+          </canvas>
+          <figcaption><span class="key">f(x) = −0,5 · x²</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  'use strict';
+
+  function feedback(element, message, tone = '') {
+    element.textContent = message;
+    element.dataset.tone = tone;
+  }
+
+  function scaledSquare(x, a) {
+    return a * x ** 2;
+  }
+
+  const tableForm = document.querySelector('#table-form');
+  const tableFields = [...tableForm.querySelectorAll('input')];
+  const tableFeedback = document.querySelector('#table-feedback');
+
+  tableForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    let numberCorrect = 0;
+    for (const field of tableFields) {
+      const entry = field.value.trim().replace('−', '-').replace(',', '.');
+      const correct = /^-?[0-9]+(?:\.[0-9]+)?$/.test(entry) && Number(entry) === scaledSquare(Number(field.dataset.x), -0.5);
+      field.classList.toggle('good', correct);
+      field.classList.toggle('bad', !correct);
+      field.setAttribute('aria-invalid', String(!correct));
+      numberCorrect += Number(correct);
+    }
+    if (numberCorrect === tableFields.length) {
+      feedback(tableFeedback, 'Alle fünf Funktionswerte stimmen.', 'good');
+    } else {
+      feedback(tableFeedback, numberCorrect + ' von 5 Werten stimmen. Prüfe die markierten Felder. Quadriere zuerst x und multipliziere das Ergebnis mit −0,5.', 'bad');
+    }
+  });
+
+  tableForm.addEventListener('input', (event) => {
+    event.target.classList.remove('good', 'bad');
+    event.target.removeAttribute('aria-invalid');
+    feedback(tableFeedback, '');
+  });
+
+  function signed(number) {
+    return String(number).replace('-', '−').replace('.', ',');
+  }
+
+  function formulaText(a) {
+    if (a === 0) return 'f(x) = 0';
+    if (a === 1) return 'f(x) = x²';
+    if (a === -1) return 'f(x) = −x²';
+    return 'f(x) = ' + signed(a) + ' · x²';
+  }
+
+  function drawParabolas(canvas, grid, a, { reference = false, samplePoints = [] } = {}) {
+    const context = canvas.getContext('2d');
+    const width = canvas.width / 2;
+    const height = canvas.height / 2;
+    const step = Math.min((width - 72) / (grid.maxX - grid.minX), (height - 62) / (grid.maxY - grid.minY));
+    const xPixel = (x) => width / 2 + step * (x - (grid.minX + grid.maxX) / 2);
+    const yPixel = (y) => height / 2 - step * (y - (grid.minY + grid.maxY) / 2);
+    const left = xPixel(grid.minX);
+    const right = xPixel(grid.maxX);
+    const top = yPixel(grid.maxY);
+    const bottom = yPixel(grid.minY);
+    context.setTransform(2, 0, 0, 2, 0, 0);
+    context.clearRect(0, 0, width, height);
+
+    function line(x1, y1, x2, y2) {
+      context.beginPath();
+      context.moveTo(x1, y1);
+      context.lineTo(x2, y2);
+      context.stroke();
+    }
+
+    context.strokeStyle = '#d5deeb';
+    context.lineWidth = 1;
+    for (let x = grid.minX; x <= grid.maxX; x++) line(xPixel(x), top, xPixel(x), bottom);
+    for (let y = grid.minY; y <= grid.maxY; y++) line(left, yPixel(y), right, yPixel(y));
+    context.strokeStyle = '#344762';
+    context.lineWidth = 1.6;
+    line(left - 7, yPixel(0), right + 13, yPixel(0));
+    line(right + 7, yPixel(0) - 4, right + 13, yPixel(0));
+    line(right + 7, yPixel(0) + 4, right + 13, yPixel(0));
+    line(xPixel(0), bottom + 7, xPixel(0), top - 13);
+    line(xPixel(0) - 4, top - 7, xPixel(0), top - 13);
+    line(xPixel(0) + 4, top - 7, xPixel(0), top - 13);
+
+    context.fillStyle = '#344762';
+    context.font = '14px system-ui, sans-serif';
+    context.textAlign = 'center';
+    for (let x = grid.minX; x <= grid.maxX; x++) {
+      if (x !== 0) context.fillText(signed(x), xPixel(x), yPixel(0) + 17);
+    }
+    context.textAlign = 'right';
+    for (let y = grid.minY; y <= grid.maxY; y++) {
+      context.fillText(signed(y), xPixel(0) - 6, yPixel(y) + (y === 0 ? 17 : 5));
+    }
+    context.font = 'italic 17px Georgia, serif';
+    context.fillText('x', right + 29, yPixel(0) + 5);
+    context.fillText('y', xPixel(0) - 9, top - 10);
+
+    function curve(factor, color, dash, weight) {
+      const bound = factor > 0 ? grid.maxY : grid.minY;
+      const halfWidth = factor === 0 ? grid.maxX : Math.sqrt(bound / factor);
+      const start = Math.max(grid.minX, -halfWidth);
+      const end = Math.min(grid.maxX, halfWidth);
+      context.beginPath();
+      context.moveTo(xPixel(start), yPixel(scaledSquare(start, factor)));
+      for (let i = 1; i <= 160; i++) {
+        const x = start + (end - start) * i / 160;
+        context.lineTo(xPixel(x), yPixel(scaledSquare(x, factor)));
+      }
+      context.strokeStyle = color;
+      context.lineWidth = weight;
+      context.setLineDash(dash);
+      context.stroke();
+      context.setLineDash([]);
+    }
+
+    context.save();
+    context.beginPath();
+    context.rect(left - 2, top - 2, right - left + 4, bottom - top + 4);
+    context.clip();
+    if (reference && a !== 1) curve(1, '#687b91', [7, 6], 2.4);
+    curve(a, '#204e86', [], 3.2);
+    if (reference && a === 1) curve(1, '#687b91', [7, 6], 1.6);
+    context.restore();
+
+    function dot(x, y, radius, color) {
+      context.beginPath();
+      context.arc(xPixel(x), yPixel(y), radius, 0, 2 * Math.PI);
+      context.fillStyle = color;
+      context.fill();
+    }
+
+    for (const x of samplePoints) dot(x, scaledSquare(x, a), 5, '#204e86');
+    if (a !== 0) dot(0, 0, 6.4, '#a23f16');
+  }
+
+  const sliderGraph = document.querySelector('#slider-graph');
+  const factor = document.querySelector('#factor');
+  const factorValue = document.querySelector('#factor-value');
+  const liveFormula = document.querySelector('#live-formula');
+  const graphStatus = document.querySelector('#graph-status');
+  const sliderGrid = { minX: -5, maxX: 5, minY: -8, maxY: 8 };
+
+  function updateGraph() {
+    const a = Number(factor.value);
+    factorValue.textContent = signed(a);
+    factor.setAttribute('aria-valuetext', signed(a));
+    liveFormula.textContent = formulaText(a);
+    if (a === 0) {
+      graphStatus.textContent = 'Der blaue Graph liegt auf der x-Achse.';
+    } else if (a === 1) {
+      graphStatus.textContent = 'Die beiden Parabeln liegen übereinander.';
+    } else {
+      graphStatus.textContent = 'Bei x = 1 hat der blaue Graph den Funktionswert ' + signed(a) + '.';
+    }
+    drawParabolas(sliderGraph, sliderGrid, a, { reference: true });
+  }
+
+  factor.addEventListener('input', updateGraph);
+  document.querySelector('#reset-factor').addEventListener('click', () => {
+    factor.value = '1';
+    updateGraph();
+  });
+
+  updateGraph();
+  drawParabolas(document.querySelector('#model-graph'), { minX: -4, maxX: 4, minY: -4, maxY: 2 }, -0.5, {
+    samplePoints: [-2, -1, 0, 1, 2]
+  });
+
+  const discoveryQuestions = [
+    {
+      question: 'Was fällt bei den Funktionswerten für x = −2 und x = 2 auf?',
+      options: ['Sie sind entgegengesetzt.', 'Sie sind beide −2.', 'Sie sind beide 2.'],
+      correct: 1,
+      hint: 'Die Quadrate von −2 und 2 sind gleich. Multipliziere beide Ergebnisse mit −0,5.',
+      explanation: 'Genau. Es gilt f(−2) = f(2) = −2. Die y-Achse bleibt die Symmetrieachse.'
+    },
+    {
+      question: 'Wie verändert sich bei x = 2 der Abstand des Graphen zur x-Achse?',
+      context: 'Vergleiche f(x) = −0,5 · x² mit der Normalparabel.',
+      options: ['Der Abstand verdoppelt sich.', 'Der Abstand bleibt gleich.', 'Der Abstand halbiert sich.'],
+      correct: 2,
+      hint: 'Vergleiche die Abstände der y-Werte 4 und −2 zur Zahl 0.',
+      explanation: 'Genau. Der Abstand sinkt von 4 auf 2. Die neue Parabel ist in y-Richtung gestaucht.'
+    },
+    {
+      question: 'Wie ist f(x) = −0,5 · x² vermutlich geöffnet und wo liegt der Scheitelpunkt?',
+      options: ['Nach unten geöffnet, S(0 | 0)', 'Nach oben geöffnet, S(0 | 0)', 'Nach unten geöffnet, S(0 | −0,5)'],
+      correct: 0,
+      hint: 'Suche den größten Funktionswert in der Tabelle. Welcher x-Wert gehört dazu?',
+      explanation: 'Genau. Der größte Funktionswert ist 0 bei x = 0. Die Parabel ist nach unten geöffnet.'
+    }
+  ];
+
+  const sliderQuestions = [
+    {
+      question: 'Was beobachtest du bei a = 2?',
+      options: ['Die Parabel ist nach oben geöffnet und wirkt breiter.', 'Die Parabel ist nach unten geöffnet und wirkt schmaler.', 'Die Parabel ist nach oben geöffnet und wirkt schmaler.'],
+      correct: 2,
+      hint: 'Stelle a = 2 ein und vergleiche die beiden Graphen bei x = 1.',
+      explanation: 'Genau. Bei x = 1 steigt der Funktionswert von 1 auf 2. Die Parabel ist in y-Richtung gestreckt.'
+    },
+    {
+      question: 'Was ändert sich, wenn du den Regler von a = 2 auf a = −2 stellst?',
+      options: ['Die Parabel ist umgedreht und bleibt gleich breit.', 'Die Parabel öffnet sich weiter nach oben und wird breiter.', 'Die Parabel ist umgedreht und wird breiter.'],
+      correct: 0,
+      hint: 'Vergleiche |2| und |−2|. Beobachte dann, ob die Parabel oberhalb oder unterhalb der x-Achse liegt.',
+      explanation: 'Genau. Der Betrag bleibt 2. Die beiden Parabeln sind Spiegelbilder an der x-Achse.'
+    },
+    {
+      question: 'Welcher Graph erscheint bei a = 0?',
+      options: ['Die y-Achse', 'Die x-Achse', 'Die Normalparabel'],
+      correct: 1,
+      hint: 'Berechne 0 · x² für mehrere x-Werte.',
+      explanation: 'Genau. Jeder Funktionswert ist 0. Der Graph ist die x-Achse.'
+    }
+  ];
+
+  const practiceQuestions = [
+    {
+      question: 'Wie verändert a = −3 die Normalparabel?',
+      options: ['Umgedreht und gestaucht', 'Nur gestreckt', 'Umgedreht und gestreckt'],
+      correct: 2,
+      hint: 'Bestimme zuerst das Vorzeichen und dann |−3|.',
+      explanation: 'Genau. Das negative Vorzeichen dreht die Parabel um. Wegen |−3| = 3 > 1 wird sie gestreckt.'
+    },
+    {
+      question: 'Wie verändert a = 0,25 die Normalparabel?',
+      options: ['Nach oben geöffnet und gestaucht', 'Nach oben geöffnet und gestreckt', 'Nach unten geöffnet und gestaucht'],
+      correct: 0,
+      hint: 'Liegt |0,25| zwischen 0 und 1 oder über 1?',
+      explanation: 'Genau. Der Faktor ist positiv und sein Betrag liegt zwischen 0 und 1.'
+    },
+    {
+      question: 'Welche Beschreibung passt zu a = −1?',
+      options: ['Umgedreht und schmaler', 'Umgedreht und gleich breit wie die Normalparabel', 'Nach oben geöffnet und breiter'],
+      correct: 1,
+      hint: 'Prüfe getrennt, was das Minuszeichen und was der Betrag 1 bewirken.',
+      explanation: 'Genau. Das Minuszeichen kehrt die Öffnung um. Bei |a| = 1 bleibt die Breite gleich.'
+    },
+    {
+      question: 'Welche Bedingung muss der Betrag für eine gestauchte Parabel erfüllen?',
+      options: ['|a| > 1', '|a| = 1', '0 < |a| < 1'],
+      correct: 2,
+      hint: 'Beim Stauchen wird der Abstand zur x-Achse mit einer Zahl zwischen 0 und 1 multipliziert.',
+      explanation: 'Genau. Bei 0 < |a| < 1 wird in y-Richtung gestaucht. a darf dabei positiv oder negativ sein.'
+    },
+    {
+      question: 'Welche Funktion beschreibt eine nach unten geöffnete Parabel, die breiter wirkt als die Normalparabel?',
+      options: ['f(x) = −0,75 · x²', 'f(x) = 0,75 · x²', 'f(x) = −1,75 · x²'],
+      correct: 0,
+      hint: 'Gesucht sind ein negatives Vorzeichen und ein Betrag kleiner als 1.',
+      explanation: 'Genau. a = −0,75 dreht die Parabel um und sein Betrag 0,75 staucht sie.'
+    },
+    {
+      question: 'Welche der drei Parabeln wirkt am schmalsten?',
+      options: ['f(x) = −0,25 · x²', 'f(x) = −4 · x²', 'f(x) = 2 · x²'],
+      correct: 1,
+      hint: 'Vergleiche die Beträge der drei Faktoren.',
+      explanation: 'Genau. |−4| = 4 ist der größte Betrag. Die Parabel ist am stärksten in y-Richtung gestreckt.'
+    },
+    {
+      question: 'Wo liegt der Scheitelpunkt von f(x) = −3 · x²?',
+      options: ['S(−3 | 0)', 'S(0 | −3)', 'S(0 | 0)'],
+      correct: 2,
+      hint: 'Setze x = 0 ein. Überlege, ob die anderen Funktionswerte darüber oder darunter liegen.',
+      explanation: 'Genau. Bei x = 0 ist f(0) = 0. Wegen a < 0 liegt hier der höchste Punkt.'
+    },
+    {
+      question: 'Ein Mitschüler sagt: „−2 ist kleiner als 1. Die Parabel ist also gestaucht.“ Wie beurteilst du das?',
+      options: ['Sie ist gestreckt, denn |−2| = 2.', 'Sie ist gestaucht, denn −2 < 1.', 'Ihre Breite bleibt bei negativem a immer gleich.'],
+      correct: 0,
+      hint: 'Ist die Zahl a selbst oder ihr Betrag für Streckung und Stauchung entscheidend?',
+      explanation: 'Genau. Der Betrag 2 entscheidet über die Streckung. Das negative Vorzeichen bestimmt die Öffnung nach unten.'
+    }
+  ];
+
+  const advancedQuestions = [
+    {
+      question: 'Die Parabel f(x) = a · x² geht durch P(2 | −6). Wie groß ist a?',
+      options: ['a = −3', 'a = −1,5', 'a = 1,5'],
+      correct: 1,
+      hint: 'Setze x = 2 und f(x) = −6 ein. Quadriere zuerst die 2.',
+      explanation: 'Genau. Aus −6 = a · 4 folgt a = −1,5. Die Parabel ist umgedreht und gestreckt.'
+    },
+    {
+      question: 'Auf welcher Höhe liegen bei f(x) = −0,5 · x² die beiden Graphenpunkte zu x = −3 und x = 3?',
+      options: ['Bei y = −1,5', 'Bei y = 4,5', 'Bei y = −4,5'],
+      correct: 2,
+      hint: 'Die beiden x-Werte haben dasselbe Quadrat. Multipliziere es mit −0,5.',
+      explanation: 'Genau. Beide Funktionswerte sind −0,5 · 9 = −4,5.'
+    },
+    {
+      question: 'Wie sieht der Graph von f(x) = −0,5 · (x − 2)² + 3 aus?',
+      options: ['Umgedreht und gestaucht, S(2 | 3)', 'Umgedreht und gestreckt, S(2 | 3)', 'Nach oben geöffnet und gestaucht, S(−2 | 3)'],
+      correct: 0,
+      hint: 'Bestimme Öffnung und Streckung mit a. Lies den Scheitelpunkt aus (x − d)² und +e ab.',
+      explanation: 'Genau. a = −0,5 bedeutet umgedreht und gestaucht. Bei x = 2 ist der Quadratanteil null, darum gilt S(2 | 3).'
+    },
+    {
+      question: 'Welcher Term gehört zu einer Parabel mit S(−1 | 2), die durch P(1 | 10) geht?',
+      options: ['f(x) = 4 · (x + 1)² + 2', 'f(x) = 2 · (x − 1)² + 2', 'f(x) = 2 · (x + 1)² + 2'],
+      correct: 2,
+      hint: 'Der Scheitelpunkt liefert f(x) = a · (x + 1)² + 2. Setze P ein und berechne a.',
+      explanation: 'Genau. Es gilt 10 = a · (1 + 1)² + 2, also 8 = 4a und a = 2.'
+    }
+  ];
+
+  function addQuestions(container, questions, group) {
+    questions.forEach((question, index) => {
+      const form = document.createElement('form');
+      const fieldset = document.createElement('fieldset');
+      const legend = document.createElement('legend');
+      legend.textContent = question.question;
+      fieldset.append(legend);
+      if (question.context) {
+        const paragraph = document.createElement('p');
+        paragraph.className = 'small';
+        paragraph.textContent = question.context;
+        fieldset.append(paragraph);
+      }
+      question.options.forEach((option, optionIndex) => {
+        const label = document.createElement('label');
+        label.className = 'choice';
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = group + '-' + index;
+        radio.value = optionIndex;
+        const labelText = document.createElement('span');
+        labelText.textContent = option;
+        label.append(radio, labelText);
+        fieldset.append(label);
+      });
+      const button = document.createElement('button');
+      button.type = 'submit';
+      button.className = 'secondary';
+      button.textContent = 'Antwort prüfen';
+      const result = document.createElement('p');
+      result.className = 'feedback';
+      result.setAttribute('role', 'status');
+      fieldset.append(button, result);
+      form.append(fieldset);
+      form.addEventListener('change', () => feedback(result, ''));
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const selected = form.querySelector('input:checked');
+        if (!selected) feedback(result, 'Wähle zuerst eine Antwort.');
+        else if (Number(selected.value) === question.correct) feedback(result, question.explanation, 'good');
+        else feedback(result, 'Schau noch einmal hin. ' + question.hint, 'bad');
+      });
+      container.append(form);
+    });
+  }
+
+  addQuestions(document.querySelector('#discovery-questions'), discoveryQuestions, 'discovery');
+  addQuestions(document.querySelector('#slider-questions'), sliderQuestions, 'sliders');
+  addQuestions(document.querySelector('#practice-questions'), practiceQuestions, 'practice');
+  addQuestions(document.querySelector('#advanced-questions'), advancedQuestions, 'advanced');
+</script>
+</body>
+</html>
