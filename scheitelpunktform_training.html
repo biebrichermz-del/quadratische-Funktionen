@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheitelpunktform · Training</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#172d37; --muted:#526571; --accent:#176b78; --accent-dark:#10505c;
+  --bg:#f0f5f5; --line:#d5e0e2; --good:#216d49; --good-bg:#edf8f0;
+  --bad:#a33035; --bad-bg:#fff1f1;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--bg);color:var(--ink)}
+main {max-width:850px;margin:auto;padding:32px 20px 48px}
+header {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.eyebrow {font-size:.79rem;font-weight:750;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin:0 0 4px}
+h1 {font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.2;margin:0;letter-spacing:-.035em}
+button,input {font:inherit}
+button {cursor:pointer}
+button:focus-visible, summary:focus-visible, input:focus-visible {outline:3px solid #228b9b;outline-offset:4px}
+.reset {color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:9px;padding:9px 13px;font-size:.86rem}
+.reset:hover {background:#e2ecee;color:var(--ink)}
+.stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:15px;background:white;padding:13px 0;margin-bottom:18px}
+.stat {padding:0 14px;min-width:0}
+.stat+.stat {border-left:1px solid var(--line)}
+.stat strong {font-size:1.55rem;line-height:1.2;display:block;font-variant-numeric:tabular-nums}
+.stat span {display:block;color:var(--muted);font-size:.76rem;line-height:1.35;margin-top:3px}
+.task {background:white;border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 4px 18px #172d3708}
+.function-panel {padding:23px 12px 27px;background:#e3eff0;text-align:center;border-bottom:1px solid var(--line)}
+.task-count {margin:0;color:var(--accent-dark);font-size:.79rem;font-weight:750;text-transform:uppercase;letter-spacing:.11em}
+.function {font-family: "STIX Two Math","Cambria Math","Times New Roman",serif;font-size:clamp(1.85rem,6vw,3.55rem);line-height:1.45;letter-spacing:.015em;margin:10px 0 0;overflow-wrap:anywhere;font-weight:500}
+form {padding:8px 25px 24px}
+fieldset {border:0;min-width:0;margin:0;padding:17px 0 0}
+fieldset+fieldset {border-top:1px solid var(--line);margin-top:15px}
+legend {float:left;width:100%;padding:0;margin-bottom:10px;font-weight:720;display:flex;align-items:center;gap:9px;font-size:1.04rem}
+legend+* {clear:both}
+.letter {display:inline-grid;place-items:center;width:27px;height:27px;background:#e3eff0;color:var(--accent-dark);border-radius:8px;font-size:.84rem;font-weight:800;flex-shrink:0}
+.options {display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.options.two {grid-template-columns:repeat(2,minmax(0,1fr))}
+.choice {position:relative;display:flex;min-width:0}
+.choice input {position:absolute;opacity:0;width:1px;height:1px;left:12px;top:12px}
+.choice span {width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 10px;border:1.5px solid #cbd9dc;border-radius:11px;min-height:57px;text-align:center;font-size:.92rem;line-height:1.3;cursor:pointer;overflow-wrap:anywhere}
+.choice input:focus-visible+span {outline:3px solid #228b9b;outline-offset:3px}
+.choice input:checked+span {border-color:var(--accent);background:#e3eff0;color:var(--accent-dark);font-weight:720;box-shadow:inset 0 0 0 1px var(--accent)}
+.choice input:disabled+span {cursor:default}
+.choice input:checked+.correct {background:var(--good-bg);border-color:var(--good);color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+.choice input:checked+.incorrect {background:var(--bad-bg);border-color:var(--bad);color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.choice input:checked+.correct::after {content:"✓";font-weight:bold}
+.choice input:checked+.incorrect::after {content:"✕";font-weight:bold}
+.coordinates {display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:"Cambria Math","Times New Roman",serif;font-size:1.6rem}
+.coord {display:flex;flex-direction:column;align-items:center;gap:3px;width:clamp(75px,24vw,115px)}
+.coord label {font: .76rem system-ui,sans-serif;color:var(--muted)}
+.coord input {width:100%;min-height:48px;border:1.5px solid #cbd9dc;background:white;border-radius:10px;padding:5px;text-align:center;font:600 1.3rem system-ui,sans-serif;color:var(--ink)}
+.coord input.correct {border-color:var(--good);background:var(--good-bg);color:var(--good)}
+.coord input.incorrect {border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.coord input:disabled {opacity:1}
+.feedback {margin:8px 0 0;font-size:.86rem;line-height:1.45}
+.feedback:empty {display:none}
+.feedback.good {color:var(--good)}
+.feedback.bad {color:var(--bad)}
+.actions {margin-top:20px;display:flex;flex-direction:column;gap:9px}
+.primary {padding:13px 18px;width:100%;background:var(--accent);color:white;border:1px solid var(--accent);border-radius:10px;font-weight:730;min-height:49px}
+.primary:hover {background:var(--accent-dark)}
+.success {background:var(--good-bg);color:var(--good);border:1px solid #b7dec4;padding:11px 13px;border-radius:10px;font-weight:650}
+.notice {color:var(--bad);font-size:.9rem;margin:0}
+details {background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:16px}
+summary {cursor:pointer;padding:13px 17px;font-weight:650;color:var(--accent-dark);list-style-position:inside}
+.summary-hide {display:none}
+details[open] .summary-show {display:none}
+details[open] .summary-hide {display:inline}
+.rules {padding:0 17px 17px;color:var(--ink);font-size:.93rem}
+.rules p {margin:8px 0}
+.rules ul {margin:5px 0;padding-left:22px}
+.rule-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rule {background:#f2f6f6;border-radius:9px;padding:10px 12px}
+.tip {border-left:3px solid var(--accent);padding-left:10px}
+footer {margin:15px 0 0;text-align:center;color:var(--muted);font-size:.78rem}
+[hidden] {display:none!important}
+@media(max-width:570px){
+ main{padding:20px 12px 28px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 0;padding:12px 0}
+ .stat:nth-child(3){border-left:0}
+ .stat{padding:0 12px}
+ form{padding:6px 14px 19px}
+ .options{grid-template-columns:1fr}
+ .options.two{grid-template-columns:1fr 1fr}
+ .choice span{min-height:46px}
+ .rule-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="eyebrow">Mathematik · Klasse 9</p><h1>Scheitelpunktform</h1></div>
+    <button type="button" class="reset" id="reset">Fortschritt zurücksetzen</button>
+  </header>
+  <section class="stats" aria-label="Lernfortschritt">
+    <div class="stat"><strong id="completed">0</strong><span>Funktionen bearbeitet</span></div>
+    <div class="stat"><strong id="first">0</strong><span>Im ersten Versuch richtig</span></div>
+    <div class="stat" title="Anteil der abgeschlossenen Funktionen, die im ersten Versuch richtig gelöst wurden"><strong id="rate">–</strong><span>Erfolgsquote</span></div>
+    <div class="stat"><strong id="streak">0</strong><span>Fehlerfrei in Folge</span></div>
+  </section>
+  <article class="task">
+    <div class="function-panel">
+      <p class="task-count" id="task-number">Funktion 1</p>
+      <h2 class="function" id="term" tabindex="-1" aria-live="polite"></h2>
+    </div>
+    <form id="training" novalidate>
+      <fieldset id="form-group" aria-describedby="form-feedback">
+        <legend><span class="letter">A</span> Form der Parabel</legend>
+        <div class="options">
+          <label class="choice"><input type="radio" name="shape" value="stretch"><span>Gestreckt</span></label>
+          <label class="choice"><input type="radio" name="shape" value="compress"><span>Gestaucht</span></label>
+          <label class="choice"><input type="radio" name="shape" value="normal"><span>Weder gestreckt noch gestaucht</span></label>
+        </div>
+        <p class="feedback" id="form-feedback" aria-live="polite"></p>
+      </fieldset>
+      <fieldset id="opening-group" aria-describedby="opening-feedback">
+        <legend><span class="letter">B</span> Öffnungsrichtung</legend>
+        <div class="options two">
+          <label class="choice"><input type="radio" name="opening" value="up"><span>Nach oben geöffnet</span></label>
+          <label class="choice"><input type="radio" name="opening" value="down"><span>Nach unten geöffnet</span></label>
+        </div>
+        <p class="feedback" id="opening-feedback" aria-live="polite"></p>
+      </fieldset>
+      <fieldset id="vertex-group" aria-describedby="x-feedback y-feedback">
+        <legend><span class="letter">C</span> Scheitelpunkt</legend>
+        <div class="coordinates">
+          <span><i>S</i> (</span>
+          <div class="coord"><input type="text" id="x" autocomplete="off" spellcheck="false" aria-describedby="x-feedback" aria-label="x-Koordinate des Scheitelpunkts"><label for="x">x-Koordinate</label></div>
+          <span>|</span>
+          <div class="coord"><input type="text" id="y" autocomplete="off" spellcheck="false" aria-describedby="y-feedback" aria-label="y-Koordinate des Scheitelpunkts"><label for="y">y-Koordinate</label></div>
+          <span>)</span>
+        </div>
+        <p class="feedback" id="x-feedback" aria-live="polite"></p>
+        <p class="feedback" id="y-feedback" aria-live="polite"></p>
+      </fieldset>
+      <div class="actions">
+        <p class="notice" id="notice" role="status" hidden></p>
+        <div class="success" id="success" role="status" hidden></div>
+        <button type="submit" class="primary" id="check">Antwort überprüfen</button>
+        <button type="submit" class="primary" id="next" hidden>Nächste Funktion →</button>
+      </div>
+    </form>
+  </article>
+  <details>
+    <summary><span class="summary-show">Merkkasten anzeigen</span><span class="summary-hide">Merkkasten ausblenden</span></summary>
+    <div class="rules">
+      <p><strong>Scheitelpunktform:</strong> <i>f</i>(<i>x</i>) = <i>a</i>(<i>x</i> − <i>d</i>)² + <i>e</i>, wobei <i>a</i> ≠ 0.</p>
+      <div class="rule-grid">
+        <div class="rule"><strong>Betrag des Streckfaktors</strong><ul>
+          <li>|<i>a</i>| &gt; 1: gestreckt (schmaler)</li>
+          <li>0 &lt; |<i>a</i>| &lt; 1: gestaucht (breiter)</li>
+          <li>|<i>a</i>| = 1: unveränderte Form</li>
+        </ul></div>
+        <div class="rule"><strong>Vorzeichen des Streckfaktors</strong><ul>
+          <li><i>a</i> &gt; 0: nach oben geöffnet</li>
+          <li><i>a</i> &lt; 0: nach unten geöffnet</li>
+        </ul></div>
+      </div>
+      <p><strong>Scheitelpunkt:</strong> <i>S</i>(<i>d</i> | <i>e</i>). Der Parameter <i>d</i> verschiebt die Parabel waagerecht, <i>e</i> senkrecht.</p>
+      <p class="tip">Achtung: In der Klammer steht <i>x</i> − <i>d</i>. Bei <i>x</i> + 6 ist deshalb <i>d</i> = −6. Fehlt die Verschiebung in einer Richtung, ist der entsprechende Parameter 0. Steht kein Faktor vor dem Quadrat, ist <i>a</i> = 1; bei einem einzelnen Minuszeichen ist <i>a</i> = −1.</p>
+    </div>
+  </details>
+  <footer>Unbegrenzt üben · Ohne Zeitlimit · Erfolgsquote = Anteil im ersten Versuch richtig gelöster Funktionen</footer>
+</main>
+<script>
+"use strict";
+// Fachlogik: unabhängig von der Darstellung und damit separat testbar.
+function formatNumber(n) {
+  return String(n).replace("-", "−").replace(".", ",");
+}
+function expected(q) {
+  const magnitude = Math.abs(q.a);
+  return { shape: magnitude > 1 ? "stretch" : magnitude < 1 ? "compress" : "normal",
+           opening: q.a > 0 ? "up" : "down", x: q.d, y: q.e };
+}
+function formatTerm(q) {
+  const {a,d,e} = q;
+  const factor = a === 1 ? "" : a === -1 ? "−" : formatNumber(a);
+  const square = d === 0 ? "x²" : "(x " + (d > 0 ? "−" : "+") + " " + Math.abs(d) + ")²";
+  const shift = e === 0 ? "" : " " + (e > 0 ? "+" : "−") + " " + Math.abs(e);
+  return "f(x) = " + factor + square + shift;
+}
+function parseCoordinate(s) {
+  const value = s.trim().replace(/−/g, "-").replace(",", ".");
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value)) return NaN;
+  return Number(value);
+}
+function evaluate(q, answers) {
+  const solution = expected(q);
+  return { shape: answers.shape === solution.shape, opening: answers.opening === solution.opening,
+           x: parseCoordinate(answers.x) === solution.x, y: parseCoordinate(answers.y) === solution.y };
+}
+function shuffle(array, random) {
+  const result = array.slice();
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+function createGenerator(random = Math.random) {
+  // Sechs gleich häufige Kombinationen aus Form und Öffnung.
+  const groups = [[2,3,4],[-2,-3,-4],[0.25,0.5],[-0.25,-0.5],[1],[-1]];
+  // Beide Nullfälle jeweils in 2 von 8 Aufgaben, davon einmal gemeinsam.
+  const patterns = [[true,true],[true,false],[false,true],
+    [false,false],[false,false],[false,false],[false,false],[false,false]];
+  let groupBag = [], zeroBag = [], previous = "";
+  const pick = list => list[Math.floor(random() * list.length)];
+  const nonzero = () => pick([-8,-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8]);
+  return function generate() {
+    if (!groupBag.length) groupBag = shuffle(groups, random);
+    if (!zeroBag.length) zeroBag = shuffle(patterns, random);
+    const group = groupBag.pop(), [zeroD,zeroE] = zeroBag.pop();
+    const q = { a: pick(group), d: zeroD ? 0 : nonzero(), e: zeroE ? 0 : nonzero() };
+    if (formatTerm(q) === previous) {
+      // Falls derselbe Term an einer Blockgrenze entsteht, ändere nur einen
+      // Nichtnull-Parameter (oder bei ±x² mit d=e=0 das Vorzeichen).
+      if (q.d !== 0) q.d = q.d === 8 ? -8 : (q.d === -1 ? 1 : q.d + 1);
+      else if (q.e !== 0) q.e = q.e === 8 ? -8 : (q.e === -1 ? 1 : q.e + 1);
+      else if (group.length > 1) q.a = group[(group.indexOf(q.a)+1)%group.length];
+      else q.a = -q.a;
+    }
+    previous = formatTerm(q);
+    return q;
+  };
+}
+function newProgress() {
+  return {completed:0, first:0, streak:0};
+}
+function completeProgress(progress, attempts) {
+  progress.completed++;
+  if (attempts === 1) {progress.first++;progress.streak++;}
+  else progress.streak = 0;
+}
+function shapeMessage(q) {
+  const labels = {stretch:"gestreckt",compress:"gestaucht",normal:"weder gestreckt noch gestaucht"};
+  const s = expected(q).shape;
+  const comparison = s === "stretch" ? " > 1" : s === "compress" ? " < 1" : " = 1";
+  return "Hier ist a = " + formatNumber(q.a) + ". |a| = " + formatNumber(Math.abs(q.a)) + comparison + ". Die Parabel ist " + labels[s] + ".";
+}
+function openingMessage(q) {
+  return "Hier ist a = " + formatNumber(q.a) + (q.a > 0 ? " positiv" : " negativ") + ". Die Parabel ist nach " + (q.a > 0 ? "oben" : "unten") + " geöffnet.";
+}
+function xMessage(q, answer) {
+  if (q.d === 0) return "Es gibt keine Verschiebung in x-Richtung: Bei x² gilt d = 0.";
+  const inner = q.d > 0 ? "x − " + q.d : "x + " + Math.abs(q.d);
+  const prefix = parseCoordinate(answer) === -q.d ? "Vorzeichenfehler: " : "";
+  return prefix + "Die Klammer (" + inner + ") muss bei x = " + formatNumber(q.d) + " null werden. Das ist die x-Koordinate.";
+}
+function yMessage(q, answer) {
+  if (q.e === 0) return "Außerhalb des Quadrats fehlt ein Summand. Deshalb ist e = 0.";
+  const prefix = parseCoordinate(answer) === -q.e ? "Vorzeichenfehler: " : "";
+  return prefix + "Der Summand außerhalb des Quadrats wird mit seinem Vorzeichen übernommen: e = " + formatNumber(q.e) + ".";
+}
+// Benutzeroberfläche.
+const $ = id => document.getElementById(id);
+const form = $("training");
+const xInput = $("x"), yInput = $("y");
+let generate = createGenerator(), q, progress = newProgress(), attempts = 0, solved = false;
+function renderProgress() {
+  $("completed").textContent = progress.completed;
+  $("first").textContent = progress.first;
+  $("rate").textContent = progress.completed ? Math.round(100 * progress.first / progress.completed) + " %" : "–";
+  $("streak").textContent = progress.streak;
+}
+function feedback(id, okay, message) {
+  const node = $(id);
+  node.className = "feedback " + (okay ? "good" : "bad");
+  node.textContent = (okay ? "✓ " : "✕ ") + message;
+}
+function mark(node, okay) {
+  node.classList.remove("correct","incorrect");
+  node.classList.add(okay ? "correct" : "incorrect");
+}
+function clearMark(node) {
+  node.classList.remove("correct","incorrect");
+}
+function clearFeedback(id) {
+  $(id).textContent = "";
+  $(id).className = "feedback";
+}
+function selected(name) {
+  return form.querySelector('input[name="' + name + '"]:checked');
+}
+function showNotice(message) {
+  $("notice").textContent = message;
+  $("notice").hidden = !message;
+}
+function loadQuestion(focus = false) {
+  q = generate(); attempts = 0; solved = false;
+  form.reset();
+  form.querySelectorAll("fieldset").forEach(node => node.disabled = false);
+  form.querySelectorAll(".choice span, .coord input").forEach(clearMark);
+  form.querySelectorAll("input").forEach(node => node.removeAttribute("aria-invalid"));
+  ["form-feedback","opening-feedback","x-feedback","y-feedback"].forEach(clearFeedback);
+  showNotice("");
+  $("success").hidden = true;
+  $("success").textContent = "";
+  $("check").hidden = false;
+  $("next").hidden = true;
+  $("task-number").textContent = "Funktion " + (progress.completed+1);
+  $("term").textContent = formatTerm(q);
+  if (focus) $("term").focus();
+}
+function checkAnswer() {
+  const shape = selected("shape"), opening = selected("opening");
+  // Unvollständige Eingaben sind noch kein Lösungsversuch.
+  if (!shape || !opening || !Number.isFinite(parseCoordinate(xInput.value)) ||
+      !Number.isFinite(parseCoordinate(yInput.value))) {
+    showNotice("Bitte wähle beide Antworten aus und trage zwei gültige Zahlen ein.");
+    const missing = !shape ? form.querySelector('[name="shape"]') :
+      !opening ? form.querySelector('[name="opening"]') :
+      !Number.isFinite(parseCoordinate(xInput.value)) ? xInput : yInput;
+    missing.focus();
+    return;
+  }
+  showNotice("");
+  attempts++;
+  const answers = {shape:shape.value,opening:opening.value,x:xInput.value,y:yInput.value};
+  const result = evaluate(q, answers);
+  mark(shape.nextElementSibling,result.shape);
+  mark(opening.nextElementSibling,result.opening);
+  mark(xInput,result.x); mark(yInput,result.y);
+  [[shape,result.shape],[opening,result.opening],[xInput,result.x],[yInput,result.y]].forEach(([node,ok])=>node.setAttribute("aria-invalid",String(!ok)));
+  feedback("form-feedback",result.shape,result.shape?"Die Form stimmt.":shapeMessage(q));
+  feedback("opening-feedback",result.opening,result.opening?"Die Öffnungsrichtung stimmt.":openingMessage(q));
+  feedback("x-feedback",result.x,result.x?"Die x-Koordinate stimmt.":xMessage(q,answers.x));
+  feedback("y-feedback",result.y,result.y?"Die y-Koordinate stimmt.":yMessage(q,answers.y));
+  if (Object.values(result).every(Boolean)) {
+    solved = true;
+    completeProgress(progress,attempts);
+    renderProgress();
+    $("success").textContent = attempts === 1 ? "Alles richtig – direkt im ersten Versuch!" : "Alles richtig – gut korrigiert!";
+    $("success").hidden = false;
+    form.querySelectorAll("fieldset").forEach(node=>node.disabled=true);
+    $("check").hidden = true;
+    $("next").hidden = false;
+    $("next").focus();
+  }
+}
+form.addEventListener("submit",event=>{
+  event.preventDefault();
+  if (solved) loadQuestion(true);
+  else checkAnswer();
+});
+form.addEventListener("change",event=>{
+  const node = event.target;
+  if (node.type === "radio") {
+    form.querySelectorAll('[name="'+node.name+'"]').forEach(input=>{
+      clearMark(input.nextElementSibling);input.removeAttribute("aria-invalid");
+    });
+    clearFeedback(node.name==="shape"?"form-feedback":"opening-feedback");
+    showNotice("");
+  }
+});
+[xInput,yInput].forEach(node=>node.addEventListener("input",()=>{
+  clearMark(node);node.removeAttribute("aria-invalid");
+  clearFeedback(node.id+"-feedback");showNotice("");
+}));
+form.addEventListener("keydown",event=>{
+  if (event.key==="Enter" && !event.isComposing && event.target.type==="radio") {
+    event.preventDefault();checkAnswer();
+  }
+});
+$("reset").addEventListener("click",()=>{
+  if ((progress.completed || attempts) && !window.confirm("Lernfortschritt wirklich zurücksetzen?")) return;
+  progress=newProgress();
+  // Generator behalten: auch beim Neustart keinen identischen Term anzeigen.
+  renderProgress();loadQuestion(true);
+});
+renderProgress();
+loadQuestion();
+</script>
+</body>
+</html>
