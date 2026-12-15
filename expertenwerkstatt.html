@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expertenwerkstatt – Quadratische Funktionen</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6fa;--ink:#192b40;--muted:#56677b;--blue:#245b9e;--blue-light:#eaf2fd;--line:#d8e1eb;--green:#17643a;--red:#a52727;--radius:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);font-size:16px;line-height:1.55}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #4989dc;outline-offset:3px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.6rem,3vw,2.35rem);line-height:1.2;letter-spacing:-.04em;margin-bottom:8px}h2{font-size:1.65rem;letter-spacing:-.025em;line-height:1.25;margin-bottom:8px}h3{font-size:1.12rem;margin-bottom:8px}p{margin-bottom:12px}.shell{max-width:1430px;margin:auto;padding:26px 24px 40px}.hero{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,3vw,30px);margin-bottom:18px}.eyebrow,.tag{font-size:.78rem;letter-spacing:.075em;text-transform:uppercase;color:var(--blue);font-weight:750}.sub{color:var(--muted)}.hero .sub{margin-bottom:18px}.progress-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:.87rem;color:var(--muted);margin-bottom:7px}.progress-line strong{color:var(--ink)}progress{appearance:none;width:100%;height:9px;border:0;border-radius:8px;overflow:hidden;background:#e5ebf2}progress::-webkit-progress-bar{background:#e5ebf2}progress::-webkit-progress-value{background:var(--blue)}progress::-moz-progress-bar{background:var(--blue)}.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}.plain{border:0;background:none;color:var(--blue);text-decoration:underline;text-underline-offset:3px;padding:5px}.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:18px}.nav button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:#fff;padding:12px;border:1px solid var(--line);border-radius:11px;color:var(--ink);min-height:86px;line-height:1.3}.nav button[aria-current="step"]{background:var(--blue-light);border:2px solid var(--blue);padding:11px}.nav small{color:var(--muted);font-size:.75rem}.nav .num{color:var(--blue);font-size:.75rem;font-weight:750}.nav b{font-size:.91rem}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,430px);align-items:start;gap:20px}.main{min-width:0}.chapter-head{padding:5px 0 4px}.box,.task,.plot{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}.box{margin:12px 0 24px}.theory{border-left:4px solid var(--blue)}.math{font-family:Cambria,"Times New Roman",serif;font-size:1.19rem;font-variant-numeric:lining-nums;letter-spacing:.012em;overflow-wrap:anywhere}.formula{font-family:Cambria,"Times New Roman",serif;font-size:1.35rem;font-weight:600;line-height:1.55;overflow-wrap:anywhere;margin:7px 0 10px}.work{padding:12px 14px;background:#f4f7fb;border-radius:9px;margin:12px 0;line-height:1.7;overflow-wrap:anywhere}.work .math{display:block}.note{padding:10px 13px;background:var(--blue-light);border-radius:8px;color:#24496f;font-size:.92rem;margin:12px 0 0}
+.shell{max-width:1120px}.task{margin:14px 0}.btn,summary{font-weight:600;color:var(--blue);cursor:pointer}.btn{padding:9px 14px;background:white;border:1px solid var(--line);border-radius:9px}.primary{background:var(--blue);color:white}.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}textarea,input{font:inherit;border:1px solid #9aacc2;padding:8px;border-radius:8px;color:inherit;max-width:100%}textarea{width:100%;min-height:100px;resize:vertical;display:block;margin:6px 0 12px}.row input{width:6em}details{padding:12px 0;border-top:1px solid var(--line)}details p{margin:10px 0;white-space:pre-line}.good{color:var(--green)}.bad{color:var(--red)}.plot{position:sticky;top:10px}.plot label{display:grid;grid-template-columns:78px 1fr;align-items:center}input[type=range]{width:100%;accent-color:var(--blue);padding:0;height:32px}svg{display:block;width:100%}.steps button{min-width:42px;padding:8px}.steps .good{background:#e2f6ec}.steps [aria-current]{outline:2px solid var(--blue)}.status-help,small{font-size:.87rem;color:var(--muted)}.task,.plot{min-width:0}button:hover{filter:brightness(.95)}
+@media(max-width:850px){.layout{display:flex;flex-direction:column;gap:0}.layout>*{width:100%}.plot{position:static;max-width:460px;margin:auto}.nav{grid-template-columns:1fr 1fr}.shell{padding:12px}.task,.plot,.hero{padding:14px}.steps{gap:7px}h2{font-size:1.35rem}.formula{font-size:1.16rem}}
+</style></head><body>
+<div class="shell">
+<header class="hero">
+<div class="eyebrow">Mathematik · Klasse 9 · Gymnasium</div>
+<h1>Expertenwerkstatt – Quadratische Funktionen</h1>
+<p class="sub">Entdecken, kombinieren und begründen</p>
+<div class="progress-line"><strong id="progress-text">0 von 20 Aufgaben gelöst</strong><span id="independent-text"></span></div>
+<progress id="progress" max="20" value="0" aria-label="Gesamtfortschritt"></progress>
+<div class="hero-bottom"><span class="status-help" id="storage-note">Dein Fortschritt bleibt in diesem Browser gespeichert.</span><button class="plain" id="reset-all">Arbeitsblatt zurücksetzen</button></div>
+</header>
+<nav class="nav" id="nav" aria-label="Kapitelübersicht"></nav>
+
+<main id="stage"></main></div>
+<script>
+const chapters=['Symmetrie geschickt nutzen','Schnittpunkte zweier Parabeln','Parameter erforschen','Mathematische Knobelaufgaben'];
+// Titel, Terme, Auftrag, Zahlenfelder, zwei Hilfen, Begründung, Prüfkriterien
+const tasks=[
+['Gleiche Höhe','S(3 | −4) · f(1) = 8','Bestimme f(5) ohne Einsetzen. Begründe geometrisch.',{'f(5)':8},'Wo verläuft die Symmetrieachse?','Vergleiche die Abstände von 1 und 5 zur Achse.','Die Achse x = 3 verläuft durch S. Die Stellen 1 und 5 liegen jeweils zwei Einheiten von ihr entfernt, auf verschiedenen Seiten. Daher gilt f(5) = f(1) = 8.','Achse, gleiche Abstände und gleiche Höhe'],
+['Spiegelung links von null','f(x) = −2(x + 1,5)² + 6','P(1 | −6,5) liegt auf der Parabel. Ergänze seinen Spiegelpunkt Q und erkläre die Vorzeichen.',{'x von Q':-4,'y von Q':-6.5},'Schreibe x + 1,5 als x − (−1,5).','Gehe von der Achse dieselbe Strecke nach links wie zu P nach rechts.','Die Achse ist x = −1,5. P liegt 1 − (−1,5) = 2,5 Einheiten rechts davon. Links ergibt sich −1,5 − 2,5 = −4. Die Höhe bleibt gleich. Also ist Q(−4 | −6,5).','Vorzeichen der Achse, Abstand und unveränderte Höhe'],
+['Verborgene Achse','f(−6) = f(3) = 11 · f(0) = 2','Bestimme die Symmetrieachse der Parabel und die zweite Stelle mit Funktionswert 2.',{'Achse x':-1.5,'zweite Stelle':-3},'Was verrät die Mitte einer waagerechten Sehne?','Bilde den Mittelwert von −6 und 3. Spiegle dann 0.','Zwei verschiedene Stellen gleicher Höhe liegen symmetrisch. Ihre Mitte ist (−6 + 3)/2 = −1,5. Die Stelle 0 liegt 1,5 rechts der Achse. Damit liegt die gesuchte Stelle bei −3 und f(−3) = 2.','Mittelwert und Spiegelung der richtigen Stelle'],
+['Vom Rand zur Nullstelle','f(−2) = f(7) · f(6,5) = 0','Ermittle die andere Nullstelle und den Abstand beider Nullstellen. Begründe, warum die Öffnungsrichtung keine Rolle spielt.',{'weitere Nullstelle':-1.5,'Abstand':8},'Ermittle zuerst die Mitte der Stellen gleicher Höhe.','Der Nullstellenabstand ist doppelt so groß wie der Abstand einer Nullstelle zur Achse.','Die Achse liegt bei (−2 + 7)/2 = 2,5. Von dort sind es 4 bis 6,5. Links liegt die Nullstelle bei 2,5 − 4 = −1,5. Der Abstand beträgt 8. Beide Öffnungsrichtungen haben dieselbe Achsensymmetrie.','Achse, doppelte Entfernung und Unabhängigkeit von der Öffnung'],
+['Reicht die Summe?','f(x) = a(x − d)² + e','Mira behauptet, aus u + v = 10 und f(u) = f(v) folge immer d = 5. Prüfe auch u = v. Gib ein Gegenbeispiel an und rette die Aussage mit einer Zusatzbedingung.',{},'Dürfen beide Namen dieselbe Stelle bezeichnen?','Teste u = v = 5 an einer Parabel mit Achse x = 0.','Für f(x) = x² und u = v = 5 gelten beide Bedingungen, obwohl d = 0 ist. Erst bei u ≠ v sind es zwei verschiedene Punkte gleicher Höhe. Dann ist ihre Mitte d = (u + v)/2 = 5.','Gegenbeispiel mit beiden Bedingungen und korrigierte Regel'],
+['Treffpunkte finden','2(x − 3)² − 4;−(x − 3)² + 8',[1,5,4],'Was muss für die Höhen am selben x gelten?','Setze f(x) = g(x). Behandle (x − 3)² wie einen einzigen Baustein.','Addiere auf beiden Seiten (x − 3)² und 4. Dann gilt 3(x − 3)² = 12, also (x − 3)² = 4. Daraus folgt x = 3 ± 2. Beide Höhen sind 2 · 4 − 4 = 4. Die Punkte sind (1 | 4) und (5 | 4).'],
+['Gleiche Öffnungsrichtung','0,5(x + 2)² + 1;1,5(x + 2)² − 8',[-5,1,5.5],'Setze beide Höhen gleich. Welche Terme enthalten dasselbe Quadrat?','Ziehe auf beiden Seiten 0,5(x + 2)² ab.','Es bleibt 1 = (x + 2)² − 8. Also ist (x + 2)² = 9 und x = −2 ± 3. Einsetzen ergibt 0,5 · 9 + 1 = 5,5. Die Punkte sind (−5 | 5,5) und (1 | 5,5).'],
+['Ein Grenzfall','−3(x − 1,5)² + 2;−0,5(x − 1,5)² + 2',[1.5,2],'Vergleiche die Scheitelpunkte. Gibt es weitere gemeinsame Punkte?','Setze gleich und subtrahiere die gemeinsame Höhe 2.','Das Gleichsetzen liefert −2,5(x − 1,5)² = 0. Nur x = 1,5 macht das Quadrat null. Beide Funktionswerte sind dort 2. Die Parabeln berühren sich in (1,5 | 2).'],
+['Was ist möglich?','−0,5(x + 4)² − 1;2(x + 4)² + 4',[],'Vergleiche den höchsten Wert von f mit dem niedrigsten von g.','Setze gleich. Welches Vorzeichen müsste das Quadrat haben?','Es folgt −2,5(x + 4)² = 5 und damit (x + 4)² = −2. Ein reelles Quadrat ist nie negativ. Auch geometrisch ist das klar, denn f(x) ≤ −1 und g(x) ≥ 4. Es gibt keinen Schnittpunkt.'],
+['Zwei verschiedene Achsen','2(x + 1)² − 3;2(x − 4)² − 3',[1.5,9.5],'Setze gleich und entferne auf beiden Seiten zuerst −3, dann den Faktor 2.','Gleiche Quadrate bedeuten gleiche Abstände. Wo liegt x gleich weit von −1 und 4 entfernt?','Es gilt (x + 1)² = (x − 4)². Die Ausdrücke selbst können nicht gleich sein, also sind sie Gegenzahlen. Aus x + 1 = 4 − x folgt 2x = 3. Nur die Mitte x = 1,5 passt. Die Höhe ist 2 · 2,5² − 3 = 9,5. Es ergibt sich (1,5 | 9,5).']
+].map((t,i)=>{
+if(i<5)return t;
+let [title,terms,r,h,j,s]=t;
+return [title,'f(x) = '+terms.replace(';','<br>g(x) = '),'Bestimme alle gemeinsamen Punkte rechnerisch. Wähle die Anzahl und trage die Koordinaten ein. Begründe, warum deine Liste vollständig ist.',{},h,j,s,'gleiche Höhe am selben x, alle möglichen x-Werte und zugehörige Höhen bzw. Ausschluss',r]
+});
+tasks.push(
+['Höhe verändern','','Lass a = 1 und d = 2 fest. Teste e = −4, 0 und 3. Ordne jedem Fall die Nullstellen zu und verallgemeinere für a > 0.',{},'Wo liegt der tiefste Punkt?','Betrachte (x − d)² = −e/a.','Für e = −4 folgt (x − 2)² = 4 mit x = 0 oder 4. Bei e = 0 bleibt nur x = 2. Bei e = 3 gibt es keine Lösung. Für a > 0 ist e das Minimum. Liegt es unter null, gibt es zwei Nullstellen, bei null eine und darüber keine.','drei Versuche und Begründung über das Minimum'],
+['Blick von oben','','Teste bei a = −2 und d = −1 die Werte e = −2, 0 und 8. Welche Regel gilt für alle a < 0? Erkläre den Unterschied zum ersten Versuch.',{},'Welcher Punkt ist jetzt der höchste?','Untersuche das Vorzeichen von −e/a bei negativem a.','Bei e = −2 bleibt der ganze Graph unter der Achse. Bei e = 0 berührt er sie bei −1. Bei e = 8 gilt (x + 1)² = 4, also x = −3 oder 1. Für a < 0 ist e das Maximum. Positives e ergibt zwei, e = 0 eine und negatives e keine Nullstelle.','drei Fälle und Rolle des Maximums'],
+['Eine wandernde Parabel','','Starte mit a = 1, e = −4. Verschiebe d von −3 auf 2. Notiere beide Nullstellenpaare. Was bleibt bei jeder waagerechten Verschiebung erhalten? Begründe auch für Parabeln ohne Nullstellen.',{},'Miss die Abstände von der Achse statt vom Ursprung.','Bei (x − d)² = −e/a kommt d rechts nicht vor.','Es gilt x = d ± 2. Aus −5 und −1 werden 0 und 4. Beide Stellen wandern um 5 nach rechts. Der Abstand bleibt 4. Allgemein entscheidet −e/a allein, ob das Quadrat zwei, eine oder keine Lösung für x liefert. Eine Verschiebung ändert diese Anzahl nie.','beide Paare, Abstand und allgemeine Begründung'],
+['Doppelt so eng?','','Halte d = 1 und e = −4 fest. Vergleiche a = 1, 2 und 4. Halbiert sich der Nullstellenabstand bei Verdopplung von a? Begründe und nenne den nötigen Faktor für eine Halbierung.',{'Faktor':4},'Der Abstand zur Achse ist die Hälfte des gesamten Abstands.','Wie muss sich ein Quadrat ändern, damit seine positive Wurzel halb so groß wird?','Aus (x − 1)² = 4/a folgt für den Abstand 2√(4/a). Er beträgt 4, 2√2 und 2. Verdoppeln reicht nicht. Erst der vierfache Betrag von a bei gleichem Vorzeichen viertelt das Quadrat und halbiert den Abstand. Das gilt bei festem e und zwei Nullstellen.','drei Abstände und Zusammenhang zwischen Quadrat und Wurzel'],
+['Zielabstand sechs','','Stelle a = −0,5 und d = 1 ein. Finde e für einen Nullstellenabstand von 6. Leite anschließend für beliebiges a ≠ 0 und e eine Regel für die Anzahl der Nullstellen her.',{'e':4.5},'Wie weit liegt jede Nullstelle von x = 1 entfernt?','Setze den halben Abstand für den Betrag von x − d ein. Untersuche danach −e/a.','Die Stellen sind 1 ± 3, also −2 und 4. Es muss 0 = −0,5 · 9 + e gelten. Daher ist e = 4,5. Allgemein gilt (x − d)² = −e/a. Verschiedene Vorzeichen von a und e ergeben einen positiven Wert und zwei Lösungen. Bei e = 0 bleibt nur d. Gleiche Vorzeichen ergeben einen negativen Wert und keine Lösung.','halber Abstand, Rechnung für e und alle drei Vorzeichenfälle'],
+['Immer in der Mitte?','','Eine Parabel hat die Nullstellen 2 und 8. Tim behauptet, die x-Koordinate des Scheitels sei für jeden zulässigen Streckfaktor 5. Prüfe das. Ist damit auch die Höhe festgelegt?',{'d':5},'Welche gemeinsame Höhe haben beide Punkte?','Spiegle die ganze Parabel an der x-Achse.','Die beiden Punkte liegen auf Höhe null. Ihre Mitte bestimmt d = (2 + 8)/2 = 5. Tim hat recht. Die Höhe ist offen. Eine Spiegelung an der x-Achse erhält beide Nullstellen und kehrt das Vorzeichen der Scheitelhöhe um. Diese kann bei zwei Nullstellen nicht null sein.','Mitte und Beleg für verschiedene Höhen'],
+['Ein unmögliches Angebot','S(2 | 3) · a > 0','Jemand verspricht zwei Nullstellen. Widerlege das durch eine Ungleichung. Welche kleinste Verschiebung nach unten erzeugt mindestens eine Nullstelle? Gibt es auch eine kleinste für genau zwei?',{'mindestens eine · nach unten':3},'Wie klein kann a(x − 2)² werden?','Teste Verschiebungen um 3, um 3,1 und um 3,01.','Es gilt a(x − 2)² + 3 ≥ 3. Nach einer Verschiebung um 3 nach unten berührt der Scheitel die Achse. Für zwei Nullstellen muss die Verschiebung größer als 3 sein. Eine kleinste solche Zahl gibt es nicht. Zwischen 3 und jedem Vorschlag über 3 liegt noch ihr Mittelwert.','untere Schranke, Grenzfall und Mittelwertargument'],
+['Drei verschiedene Graphen','f(x) = (x − 2)² − 9<br>g(x) = 2(x − 2)² − 18<br>h(x) = −(x − 2)² + 9','Bestimme die gemeinsamen Nullstellen. Vergleiche Öffnung und Scheitelhöhen. Erkläre ohne drei Einzelrechnungen, weshalb die Nullstellen übereinstimmen.',{'x₁':-1,'x₂':5},'Löse zunächst nur f(x) = 0.','Wie entstehen die Höhen von g und h aus denen von f?','Aus (x − 2)² = 9 folgt x = 2 ± 3, also −1 und 5. Es gilt g(x) = 2 · f(x) und h(x) = −f(x). Multiplikation mit einer Zahl ungleich null erhält genau die Nullstellen. f und g öffnen nach oben, g ist schmaler. h öffnet nach unten. Die Scheitelhöhen sind −9, −18 und 9 bei d = 2.','beide Stellen, Höhenvergleich und Wirkung der Multiplikation'],
+['Gleicher Abstand, gleiche Form?','f(x) = (x − 2)² − 4<br>g(x) = (x − 7)² − 4<br>h(x) = 2(x − 7)² − 8','Vergleiche die Nullstellenabstände. Folgt aus gleichem Abstand immer, dass eine waagerechte Verschiebung genügt, um die Graphen zur Deckung zu bringen?',{'Abstand f':4,'Abstand g':4,'Abstand h':4},'Vergleiche bei jeder Funktion das Quadrat an der Nullstelle.','Kann eine waagerechte Verschiebung die Scheitelhöhe ändern?','Alle drei Quadrate müssen 4 ergeben. Die Paare sind 0 und 4, 5 und 9 sowie erneut 5 und 9. Der Abstand ist jeweils 4. f wird durch Verschiebung um 5 nach rechts zu g. h hat dagegen den Tiefpunkt auf Höhe −8 statt −4 und ist schmaler. Damit widerlegt h die Umkehrung.','drei Paare, Verschiebung und Gegenbeispiel'],
+['Die Mitte zweier Graphen','f(x) = (x − 3)² − 4<br>g(x) = −(x − 3)² + 4','Bilde zu jedem x die Mitte zwischen den Höhen von f und g. Welche Linie entsteht? Ersetze bei g die 4 durch 10. Sage die neue Linie voraus und formuliere eine Regel für beliebige entgegengesetzte Streckfaktoren bei gleicher Achse. Warum ist die gemeinsame Achse wichtig?',{'erste Höhe':0,'zweite Höhe':3},'Die mittlere Höhe ist (f(x) + g(x))/2.','Welche Teile heben sich beim Addieren auf? Probiere bei verschiedenen Achsen x² und −(x − 2)².','Die gleichen Quadrate fallen beim Addieren wegen der entgegengesetzten Vorzeichen weg. Zuerst bleibt (−4 + 4)/2 = 0, dann (−4 + 10)/2 = 3. Es entstehen waagerechte Geraden. Allgemein bleibt die mittlere Scheitelhöhe (e₁ + e₂)/2. Bei verschiedenen Achsen können die Quadrate verschieden sein. Für x² und −(x − 2)² beträgt der Mittelwert bei x = 0 genau −2, bei x = 2 dagegen 2.','beide Linien, allgemeine Regel und Gegenbeispiel']
+);
+
+const $=id=>document.getElementById(id),key='experten9-v1',fresh=()=>({i:0,list:tasks.map(()=>({v:{},n:'',text:'',obs:'',hint:0}))});
+let state=fresh();
+function warning(){$('storage-note').textContent='Speichern nicht möglich. Deine Eingaben bleiben nur bis zum Neuladen erhalten.'}
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{warning()}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{warning()}}
+function number(str){
+let s=String(str).trim().replaceAll(',','.').replaceAll('−','-').replace(/[·×]/g,'*').replace(/÷|:/g,'/').replace(/²/g,'^2').replace(/sqrt/gi,'√'),i=0;
+if(!s||s.length>100)return NaN;
+function eat(c){while(s[i]===' ')i++;if(s[i]===c){i++;return true}}
+function atom(){if(eat('-'))return -atom();if(eat('+'))return atom();let x;
+if(eat('(')){x=sum();if(!eat(')'))throw 0}
+else if(eat('√'))x=Math.sqrt(atom());
+else{let m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)/);if(!m)throw 0;i+=m[0].length;x=Number(m[0])}
+return eat('^')?x**atom():x}
+function product(){let x=atom();while(true){if(eat('*'))x*=atom();else if(eat('/')){let y=atom();if(!y)throw 0;x/=y}else if(s[i]==='('||s[i]==='√')x*=atom();else return x}}
+function sum(){let x=product();while(true){if(eat('+'))x+=product();else if(eat('-'))x-=product();else return x}}
+try{let x=sum();return i===s.length&&Number.isFinite(x)?x:NaN}catch{return NaN}}
+function progress(){
+let count=state.list.filter(x=>x.done).length;
+$('progress').value=count;$('progress-text').textContent=count+' von 20 Aufgaben abgeschlossen';
+$('nav').innerHTML=chapters.map((c,k)=>'<button onclick="go('+k*5+')" '+(Math.floor(state.i/5)===k?'aria-current="step"':'')+'><span class="num">KAPITEL 0'+(k+1)+'</span><b>'+c+'</b><small>'+state.list.slice(k*5,k*5+5).filter(x=>x.done).length+' von 5 abgeschlossen</small></button>').join('');
+let start=state.i-state.i%5;
+$('steps').innerHTML=state.list.slice(start,start+5).map((b,j)=>'<button class="btn '+(b.done?'good':'')+'" '+(state.i===start+j?'aria-current="step"':'')+' onclick="go('+(start+j)+')">'+(b.done?'✓ ':'')+(j+1)+'</button>').join('');
+save()}
+function go(i){state.i=i;render();$('stage').scrollIntoView({behavior:'instant'})}
+function render(){
+let i=state.i,k=Math.floor(i/5),b=state.list[i],[title,terms,q,fields,h,j,sol,criteria,r]=tasks[i],lab=k===2,auto=!!r||Object.keys(fields).length;
+$('stage').innerHTML='<h2>'+chapters[k]+'</h2><div class="row steps" id="steps"></div><div class="'+(lab?'layout':'')+'"><article class="task"><div class="tag">Aufgabe '+(k+1)+'.'+(i%5+1)+'</div><h2>'+title+'</h2>'+(terms?'<div class="formula work">'+terms+'</div>':'')+'<p>'+q+'</p>'+(lab?'<p class="note">Experimentiere zuerst am Graphen. Halte deine Vermutung fest und begründe sie anschließend rechnerisch oder geometrisch.</p><label>Beobachtung und Vermutung<textarea id="obs"></textarea></label>':'')+(r?'<label>Anzahl der Schnittpunkte <select id="count"><option value="">Wählen …</option><option>0</option><option>1</option><option>2</option></select></label>':'')+
+'<div id="fields" class="row"></div>'+(auto?'<small>Zahlen, Brüche oder Terme wie −1,5, 3/2 oder √9 sind möglich.</small><div class="row"><button id="check" class="btn primary">Zahlen prüfen</button></div><p role="status" id="msg"></p>':'')+
+'<label>Dein Lösungsweg und deine Begründung<textarea id="text"></textarea></label><div id="tips"></div><div class="row"><button class="btn" id="help"></button></div><details id="solution"><summary>Musterlösung und Selbstkontrolle</summary><p class="work">'+sol+'</p><strong>Prüfe deine Begründung auf folgende Punkte</strong><p>'+criteria+'.</p><p>Deine Texte werden nicht automatisch bewertet. Ergänze bei Bedarf deinen Lösungsweg.</p><label><input id="done" type="checkbox"> Ich habe meine Begründung verglichen und geprüft.</label><div id="need" class="sub"></div></details><div class="row">'+(i?'<button class="btn" onclick="go('+(i-1)+')">Zurück</button>':'')+'<button class="btn primary" onclick="go('+((i+1)%20)+')">'+(i===19?'Zum Anfang':i%5===4?'Nächstes Kapitel':'Weiter')+' →</button></div></article>'+(lab?'<aside id="plot" class="plot"></aside>':'')+'</div>';
+function ready(){
+let missing=[auto&&!b.pass?'Zahlen erfolgreich prüfen':'',lab&&!b.obs.trim()?'Vermutung eintragen':'',!b.text.trim()?'Begründung eintragen':''].filter(Boolean);
+$('done').disabled=!!missing.length;$('done').checked=!!b.done;$('need').textContent=missing.length?'Noch offen – '+missing.join(', '):'';save()}
+function change(numeric=false){let old=b.done;b.done=false;if(numeric){b.pass=false;$('msg').textContent=''}ready();if(old)progress()}
+for(let id of lab?['text','obs']:['text']){$(id).value=b[id];$(id).oninput=()=>{b[id]=$(id).value;change()}}
+function inputs(){
+let names=r?Array.from({length:+b.n},(_,z)=>['x'+(z?'₂':'₁'),'y'+(z?'₂':'₁')]).flat():Object.keys(fields);
+$('fields').innerHTML=names.map((l,z)=>'<label>'+l+' = <input autocomplete="off" id="v'+z+'" maxlength="100"></label>').join('');
+names.forEach((l,z)=>{let el=$('v'+z);el.value=b.v[z]||'';el.oninput=()=>{b.v[z]=el.value;change(true)};el.onkeydown=e=>{if(e.key==='Enter')$('check').click()}})}
+if(r){$('count').value=b.n;$('count').onchange=()=>{b.n=$('count').value;inputs();change(true)}}
+inputs();
+if(auto){
+if(b.pass){$('msg').className='good';$('msg').textContent='Die Zahlen stimmen.'}
+$('check').onclick=()=>{
+let values=Array.from($('fields').querySelectorAll('input'),el=>number(el.value)),expected=r?(r.length===3?[r[0],r[2],r[1],r[2]]:r):Object.values(fields),error='';
+if(r&&b.n==='')error='Wähle zuerst die Anzahl.';
+else if(r&&expected.length!==values.length)error='Die Anzahl stimmt noch nicht. Prüfe, wie viele verschiedene x-Werte möglich sind.';
+else if(values.some(Number.isNaN))error='Fülle alle Felder mit gültigen Zahlen oder Rechenausdrücken aus.';
+else{
+if((r&&values.length===4||i===17)&&values[0]>values[r?2:1])values=values.slice(r?2:1).concat(values.slice(0,r?2:1));
+let z=expected.findIndex((a,n)=>Math.abs(values[n]-a)>1e-8);
+if(z>=0)error=r?(z%2?'Prüfe die Höhe durch Einsetzen in beide Funktionen.':'Prüfe die x-Werte. Beide Höhen müssen dort gleich sein.'):(i===17?'Prüfe beide Nullstellen.':'Prüfe das Feld „'+Object.keys(fields)[z]+'“. ')+h}
+b.pass=!error;$('msg').className=error?'bad':'good';$('msg').textContent=error||'Die Zahlen stimmen. Vergleiche jetzt deine Begründung mit der Musterlösung.';ready()}}
+function tips(){$('tips').innerHTML=[h,j].slice(0,b.hint).map((v,n)=>'<p class="note"><b>Hilfe '+(n+1)+'</b> · '+v+'</p>').join('');$('help').hidden=b.hint===2;$('help').textContent='Hilfe '+(b.hint+1)+' von 2'}
+$('help').onclick=()=>{b.hint++;tips();save()};tips();
+$('done').onchange=()=>{b.done=$('done').checked;progress()};$('solution').open=!!b.done;
+if(lab)plot(b,i);ready();progress()}
+$('reset-all').onclick=()=>{if(confirm('Alle Eingaben und Fortschritte dieser Werkstatt löschen?')){state=fresh();render()}};
+const fmt=x=>String(+x.toFixed(3)).replace('.',',').replace('-','−');
+function plot(b,i){
+let init=[[1,2,-4],[-2,-1,-2],[1,-3,-4],[1,1,-4],[-.5,1,0]][i-10];
+b.p??=init.slice();
+$('plot').innerHTML='<div class="eyebrow">Funktionsplotter</div><div class="formula" id="term"></div><svg id="graph" viewBox="0 0 400 340" role="img" aria-label="Parabel mit gestrichelter Symmetrieachse und markierten Nullstellen"></svg>'+['a','d','e'].map((l,n)=>'<label><b id="p'+n+'"></b><input type="range" min="'+[-8,-5,-10][n]+'" max="'+[7,5,10][n]+'" step="'+[1,0.5,0.5][n]+'" id="'+l+'"></label>').join('')+'<p class="note" id="roots"></p><button class="plain" id="restore">Startwerte</button>';
+['a','d','e'].forEach((l,n)=>{let el=$(l);el.value=n?b.p[n]:2*b.p[0]-(b.p[0]>0?1:0);el.oninput=()=>{let v=+el.value;b.p[n]=n?v:(v+(v>=0?1:0))/2;draw();save()}});
+$('restore').onclick=()=>{b.p=init.slice();plot(b,i);save()};
+function draw(){
+let [a,d,e]=b.p,u=-e/a,w=Math.sqrt(Math.max(0,u)),roots=u<0?[]:u===0?[d]:[d-w,d+w];
+b.p.forEach((v,n)=>{$('p'+n).textContent='ade'[n]+' = '+fmt(v);$('ade'[n]).setAttribute('aria-valuetext',fmt(v))});
+let sign=x=>x<0?' − '+fmt(-x):x?' + '+fmt(x):'';
+$('term').textContent='f(x) = '+(a===1?'':a===-1?'−':fmt(a))+(d?'(x'+sign(-d)+')':'x')+'²'+sign(e);
+$('roots').textContent='S('+fmt(d)+' | '+fmt(e)+') · '+(roots.length?'Nullstellen (ggf. gerundet) '+roots.map(fmt).join(' und '):'Keine Nullstelle');
+let scale=Math.min(175/Math.max(7,Math.abs(d)+w+1),148/Math.max(6,Math.abs(e)+2)),X=x=>200+x*scale,Y=y=>170-y*scale;
+let s='',line=(x,y,v,t,c='#dbe4ef')=>'<path d="M'+x+' '+y+' L'+v+' '+t+'" stroke="'+c+'"/>',label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" font-size="14" text-anchor="middle" fill="#334964">'+t+'</text>';
+for(let n=-16;n<=16;n++){
+s+=line(X(n),0,X(n),340)+line(0,Y(n),400,Y(n));
+if(n&&n%2===0){if(Math.abs(n*scale)<176)s+=label(X(n),187,fmt(n));if(Math.abs(n*scale)<146)s+=label(182,Y(n)+5,fmt(n))}}
+s+=line(0,170,400,170,'#425872')+line(200,0,200,340,'#425872')+label(392,160,'x')+label(212,14,'y')+label(190,186,0);
+s+='<g stroke-dasharray="5 5">'+line(X(d),0,X(d),340,'#b55c16')+'</g>';
+let path='';
+for(let z=0;z<=400;z++){let x=(z-200)/scale;path+=(z?' L':'M')+z+' '+Y(a*(x-d)**2+e).toFixed(3)}
+s+='<path d="'+path+'" stroke="#245b9e" stroke-width="3" fill="none"/><circle cx="'+X(d)+'" cy="'+Y(e)+'" r="5" fill="#bc5712"/>';
+for(let x of roots)s+='<circle cx="'+X(x)+'" cy="170" r="5" stroke="white" fill="#14734d"/>';
+$('graph').innerHTML=s}
+draw()}
+render();
+</script></body></html>
